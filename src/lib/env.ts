@@ -52,3 +52,29 @@ export function getContactRecipient(): string | null {
 export function getContactSender(): string {
   return process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
 }
+
+export function getCredlyUsername(): string | null {
+  const raw = process.env.CREDLY_USERNAME?.trim();
+  if (!raw || raw.includes("YOUR_")) return null;
+  return raw;
+}
+
+export function getGoogleSkillsUrl(): string | null {
+  const raw = process.env.GOOGLE_SKILLS_URL?.trim();
+  if (!raw || raw.includes("YOUR_")) return null;
+  try {
+    const parsed = new URL(raw);
+    const host = parsed.hostname.toLowerCase();
+    const allowed =
+      host === "www.cloudskillsboost.google" ||
+      host === "cloudskillsboost.google" ||
+      host === "www.skills.google" ||
+      host === "skills.google" ||
+      host === "developers.google.com" ||
+      host === "g.dev";
+    if (parsed.protocol !== "https:" || !allowed) return null;
+    return raw;
+  } catch {
+    return null;
+  }
+}

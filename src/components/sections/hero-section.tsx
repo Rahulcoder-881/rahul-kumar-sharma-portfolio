@@ -214,14 +214,24 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
           <div className="relative rounded-[28px] border border-[var(--border-strong)] bg-gradient-to-br from-[#8B5CF6]/25 via-[var(--bg-card)] to-[#3B82F6]/25 p-1.5 shadow-[0_30px_70px_-28px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.16)]">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-[var(--bg-secondary)]">
               {profileImg ? (
-                <Image
-                  src={profileImg}
-                  alt={`Portrait of ${profile.fullName}`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover"
-                />
+                <>
+                  <Image
+                    src={profileImg}
+                    alt={`Portrait of ${profile.fullName}`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover object-[50%_15%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090F]/70 via-transparent to-[#08090F]/15"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#8B5CF6]/15 via-transparent to-[#3B82F6]/15"
+                  />
+                </>
               ) : (
                 <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-8 text-center">
                   <div

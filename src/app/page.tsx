@@ -11,7 +11,8 @@ import { ServicesSection } from "@/components/sections/services-section";
 import { ResumeSection } from "@/components/sections/resume-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { getPortfolioData } from "@/lib/data";
-import { getSiteUrl } from "@/lib/env";
+import { extractCredlyUsername } from "@/lib/credly";
+import { getCredlyUsername, getSiteUrl } from "@/lib/env";
 import { getSafeHref, isPlaceholder } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -19,11 +20,16 @@ export const revalidate = 60;
 export default async function HomePage() {
   const data = await getPortfolioData();
   const siteUrl = getSiteUrl();
+  const credlyHandle =
+    extractCredlyUsername(getCredlyUsername()) ?? "rahul-kumar-sharma.67c83448";
+  const credlyProfileUrl = `https://www.credly.com/users/${encodeURIComponent(credlyHandle)}`;
 
   const sameAs = [
     getSafeHref(data.profile.githubUrl),
     getSafeHref(data.profile.linkedinUrl),
     getSafeHref(data.profile.instagramUrl),
+    getSafeHref(data.profile.googleSkillsUrl),
+    credlyProfileUrl,
   ].filter((url): url is string => Boolean(url && url.startsWith("https://")));
 
   const personJsonLd = {
@@ -72,7 +78,11 @@ export default async function HomePage() {
           experience={data.experience}
           experienceMode={data.profile.experienceMode}
         />
-        <CertificationsSection certifications={data.certifications} />
+        <CertificationsSection
+          certifications={data.certifications}
+          googleSkillsUrl={data.profile.googleSkillsUrl}
+          credlyUrl={credlyProfileUrl}
+        />
         <ServicesSection services={data.services} />
         <ResumeSection resumeUrl={data.profile.resumeUrl} />
         <ContactSection profile={data.profile} />

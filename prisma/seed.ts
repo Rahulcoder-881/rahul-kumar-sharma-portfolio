@@ -31,6 +31,7 @@ async function main() {
     githubUrl: DEFAULT_PROFILE.githubUrl,
     linkedinUrl: DEFAULT_PROFILE.linkedinUrl,
     instagramUrl: DEFAULT_PROFILE.instagramUrl,
+    googleSkillsUrl: DEFAULT_PROFILE.googleSkillsUrl,
     resumeUrl: DEFAULT_PROFILE.resumeUrl,
     profileImageUrl: DEFAULT_PROFILE.profileImageUrl,
     isAvailable: DEFAULT_PROFILE.isAvailable,
@@ -88,21 +89,33 @@ async function main() {
     });
   }
 
-  const existingEdu = await prisma.education.count();
-  if (existingEdu === 0) {
-    for (const edu of DEFAULT_EDUCATION) {
-      await prisma.education.create({
-        data: {
-          institution: edu.institution,
-          degree: edu.degree,
-          course: edu.course,
-          academicYear: edu.academicYear,
-          coursework: edu.coursework,
-          achievements: edu.achievements,
-          isTemplate: edu.isTemplate,
-          sortOrder: edu.sortOrder,
-        },
+  for (const edu of DEFAULT_EDUCATION) {
+    const existingEdu = await prisma.education.findFirst({
+      where: {
+        OR: [
+          { institution: edu.institution },
+          { isTemplate: true },
+        ],
+      },
+      orderBy: { sortOrder: "asc" },
+    });
+    const eduData = {
+      institution: edu.institution,
+      degree: edu.degree,
+      course: edu.course,
+      academicYear: edu.academicYear,
+      coursework: edu.coursework,
+      achievements: edu.achievements,
+      isTemplate: edu.isTemplate,
+      sortOrder: edu.sortOrder,
+    };
+    if (existingEdu) {
+      await prisma.education.update({
+        where: { id: existingEdu.id },
+        data: eduData,
       });
+    } else {
+      await prisma.education.create({ data: eduData });
     }
   }
 
@@ -124,22 +137,33 @@ async function main() {
     }
   }
 
-  const existingCerts = await prisma.certification.count();
-  if (existingCerts === 0) {
-    for (const cert of DEFAULT_CERTIFICATIONS) {
-      await prisma.certification.create({
-        data: {
-          name: cert.name,
-          organization: cert.organization,
-          issueDate: cert.issueDate,
-          imageUrl: cert.imageUrl,
-          verifyUrl: cert.verifyUrl,
-          isTemplate: cert.isTemplate,
-          sortOrder: cert.sortOrder,
-        },
+  for (const cert of DEFAULT_CERTIFICATIONS) {
+    const existingCert = cert.verifyUrl
+      ? await prisma.certification.findFirst({
+          where: { verifyUrl: cert.verifyUrl },
+        })
+      : await prisma.certification.findFirst({
+          where: { name: cert.name },
+        });
+    const certData = {
+      name: cert.name,
+      organization: cert.organization,
+      issueDate: cert.issueDate,
+      imageUrl: cert.imageUrl,
+      verifyUrl: cert.verifyUrl,
+      isTemplate: cert.isTemplate,
+      sortOrder: cert.sortOrder,
+    };
+    if (existingCert) {
+      await prisma.certification.update({
+        where: { id: existingCert.id },
+        data: certData,
       });
+    } else {
+      await prisma.certification.create({ data: certData });
     }
   }
+  await prisma.certification.deleteMany({ where: { isTemplate: true } });
 
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD?.trim();

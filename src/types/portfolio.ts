@@ -40,6 +40,7 @@ export interface ProfileDTO {
   githubUrl: string | null;
   linkedinUrl: string | null;
   instagramUrl: string | null;
+  googleSkillsUrl: string | null;
   resumeUrl: string | null;
   profileImageUrl: string | null;
   isAvailable: boolean;

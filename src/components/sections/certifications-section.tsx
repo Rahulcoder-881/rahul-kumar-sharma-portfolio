@@ -10,9 +10,16 @@ import type { CertificationDTO } from "@/types/portfolio";
 
 export function CertificationsSection({
   certifications,
+  googleSkillsUrl,
+  credlyUrl,
 }: {
   certifications: CertificationDTO[];
+  googleSkillsUrl?: string | null;
+  credlyUrl?: string | null;
 }) {
+  const safeGoogleSkills = getSafeHref(googleSkillsUrl);
+  const safeCredly = getSafeHref(credlyUrl);
+
   return (
     <section
       id="certifications"
@@ -22,9 +29,38 @@ export function CertificationsSection({
         <SectionHeader
           index="06"
           eyebrow="Credentials"
-          title="Certifications & Achievements"
-          description="Verified certificates and genuine achievements. Placeholder cards can be replaced or removed directly inside the Admin Dashboard."
+          title="Certifications & Skill Badges"
+          description="Verified certificates, Credly skill badges, and Google Skills credentials. Connect your public profile URLs anytime via Admin or .env."
         />
+
+        {(safeGoogleSkills || safeCredly) && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {safeGoogleSkills && (
+              <a
+                href={safeGoogleSkills}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="accent-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+              >
+                <Award className="h-4 w-4" />
+                View Google Skills Profile
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {safeCredly && (
+              <a
+                href={safeCredly}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ghost-outline-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+              >
+                <Award className="h-4 w-4 text-[#8B5CF6]" />
+                View Credly Badges
+                <ExternalLink className="h-3.5 w-3.5 text-[#3B82F6]" />
+              </a>
+            )}
+          </div>
+        )}
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, idx) => {
@@ -51,7 +87,11 @@ export function CertificationsSection({
                       alt={cert.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={
+                        img.includes("credly.com") || img.includes("/images/badges/")
+                          ? "object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                          : "object-cover transition-transform duration-500 group-hover:scale-105"
+                      }
                     />
                   ) : (
                     <div className="bg-grid-pattern relative flex h-full w-full items-center justify-center">

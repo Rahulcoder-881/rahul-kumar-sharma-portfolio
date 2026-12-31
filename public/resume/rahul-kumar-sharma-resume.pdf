@@ -6,48 +6,112 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R] >>
 endobj
 4 0 obj
-<< /Length 2953 >>
+<< /Length 9390 >>
 stream
-0.031 0.035 0.059 rg
-0 700 612 92 re f
-0.545 0.361 0.965 rg
-0 696 612 4 re f
-BT /F2 24 Tf 0.973 0.980 0.988 rg 50 746 Td (RAHUL KUMAR SHARMA) Tj ET
-BT /F1 12 Tf 0.545 0.361 0.965 rg 50 724 Td (Software Developer) Tj ET
-BT /F1 8.5 Tf 0.631 0.631 0.667 rg 50 709 Td (Editable Resume Template - Replace with your final PDF at public/resume/rahul-kumar-sharma-resume.pdf) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 658 Td (PROFILE) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 652 m 562 652 l S
-BT /F1 10 Tf 0.12 0.14 0.20 rg 50 634 Td (Building Digital Experiences Through Code & Creativity.) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 618 Td (Software Developer passionate about programming, building modern applications, solving problems and) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 604 Td (exploring new technologies. Focus on clean code, continuous learning and practical software solutions.) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 568 Td (CONTACT DETAILS) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 562 m 562 562 l S
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 544 Td (Email:     kumarsharmarahul881@gmail.com) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 528 Td (Phone:     +91 8864030114) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 512 Td (GitHub:    https://github.com/Rahulcoder-881) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 496 Td (LinkedIn:  https://www.linkedin.com/in/rahul-sharma-k252206/) Tj ET
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 480 Td (Instagram: https://www.instagram.com/kumarsr078/) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 460 Td (EDUCATION) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 454 m 562 454 l S
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 436 Td ([ADD YOUR DEGREE]  |  [ADD YOUR INSTITUTION NAME]  |  [ADD ACADEMIC YEARS]) Tj ET
-BT /F1 9.5 Tf 0.35 0.37 0.44 rg 50 420 Td (Relevant Coursework: [ADD YOUR RELEVANT COURSEWORK]) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 384 Td (TECHNICAL SKILLS) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 378 m 562 378 l S
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 360 Td ([LIST ONLY THE TECHNOLOGIES AND TOOLS YOU ACTUALLY KNOW]) Tj ET
-BT /F1 9.5 Tf 0.35 0.37 0.44 rg 50 344 Td (Programming Languages / Frontend / Backend / Databases / Developer Tools) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 308 Td (PROJECTS & LEARNING JOURNEY) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 302 m 562 302 l S
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 284 Td ([ADD YOUR GENUINE PROJECTS, DESCRIPTIONS, TECH STACK, AND VERIFIED LINKS]) Tj ET
-BT /F2 11 Tf 0.231 0.510 0.965 rg 50 248 Td (CERTIFICATIONS & ACHIEVEMENTS) Tj ET
-0.85 0.87 0.92 RG 0.7 w 50 242 m 562 242 l S
-BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 224 Td ([ADD GENUINE CERTIFICATES, ISSUING ORGANIZATIONS, AND DATES]) Tj ET
-0.95 0.95 0.98 rg 50 74 512 46 re f
-0.545 0.361 0.965 RG 0.8 w 50 74 512 46 re S
-BT /F2 9 Tf 0.35 0.20 0.70 rg 64 102 Td (HOW TO UPDATE THIS RESUME) Tj ET
-BT /F1 8.5 Tf 0.25 0.27 0.34 rg 64 88 Td (Replace public/resume/rahul-kumar-sharma-resume.pdf with your final PDF, or update resumeUrl in Admin > Profile.) Tj ET
+0.031 0.035 0.059 rg 0.0 704.0 612.0 88.0 re f
+0.545 0.361 0.965 rg 0.0 700.0 320.0 4.0 re f
+0.231 0.510 0.965 rg 320.0 700.0 292.0 4.0 re f
+BT /F2 22 Tf 0.973 0.980 0.988 rg 42.0 758.0 Td (RAHUL KUMAR SHARMA) Tj ET
+BT /F2 11 Tf 0.655 0.545 0.980 rg 42.0 740.0 Td (Software Developer) Tj ET
+BT /F1 8.6 Tf 0.86 0.89 0.95 rg 42.0 722.0 Td (kumarsharmarahul881@gmail.com) Tj ET
+BT /F1 8.6 Tf 0.45 0.48 0.58 rg 185.2 722.0 Td (|) Tj ET
+BT /F1 8.6 Tf 0.86 0.89 0.95 rg 195.2 722.0 Td (+91 8864030114) Tj ET
+BT /F1 8.6 Tf 0.45 0.48 0.58 rg 271.7 722.0 Td (|) Tj ET
+BT /F1 8.6 Tf 0.70 0.74 0.84 rg 281.7 722.0 Td (University of Delhi) Tj ET
+BT /F1 8.2 Tf 0.576 0.773 0.992 rg 42.0 709.0 Td (github.com/Rahulcoder-881) Tj ET
+BT /F1 8.2 Tf 0.45 0.48 0.58 rg 154.1 709.0 Td (|) Tj ET
+BT /F1 8.2 Tf 0.576 0.773 0.992 rg 164.1 709.0 Td (linkedin.com/in/rahul-sharma-k252206) Tj ET
+BT /F1 8.2 Tf 0.45 0.48 0.58 rg 318.2 709.0 Td (|) Tj ET
+BT /F1 8.2 Tf 0.576 0.773 0.992 rg 328.2 709.0 Td (instagram.com/kumarsr078) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 678.0 Td (PROFESSIONAL SUMMARY) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 674.0 m 570.0 674.0 l S
+BT /F1 9 Tf 0.18 0.21 0.27 rg 42.0 661.0 Td (Software Developer pursuing a B.Sc. in Physical Science with Computer Science at Shyam Lal College, University of Delhi) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 42.0 648.5 Td (\(2025-2028\). Passionate about exploring modern technologies, solving programming problems, writing clean code, and building) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 42.0 636.0 Td (practical full-stack web applications and real-world software solutions.) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 615.5 Td (EDUCATION) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 611.5 m 570.0 611.5 l S
+BT /F2 10 Tf 0.08 0.10 0.16 rg 42.0 598.5 Td (Shyam Lal College, University of Delhi) Tj ET
+BT /F2 8.6 Tf 0.231 0.420 0.850 rg 434.9 598.5 Td (2025 - 2028 | Currently Pursuing) Tj ET
+BT /F1 9 Tf 0.22 0.25 0.32 rg 42.0 585.5 Td (Bachelor of Science \(B.Sc.\) - Physical Science with Computer Science) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 565.5 Td (TECHNICAL SKILLS) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 561.5 m 570.0 561.5 l S
+BT /F2 8.7 Tf 0.10 0.12 0.18 rg 42.0 548.5 Td (Languages:) Tj ET
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 132.0 548.5 Td (TypeScript, JavaScript, Python, HTML5, CSS3, Solidity) Tj ET
+BT /F2 8.7 Tf 0.10 0.12 0.18 rg 42.0 536.0 Td (Frontend:) Tj ET
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 132.0 536.0 Td (React 19, Next.js 15 \(App Router\), Tailwind CSS, Framer Motion, Three.js, Vite) Tj ET
+BT /F2 8.7 Tf 0.10 0.12 0.18 rg 42.0 523.5 Td (Backend & Data:) Tj ET
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 132.0 523.5 Td (Node.js, Express, Prisma ORM, PostgreSQL \(Supabase\), Firebase Auth & Firestore, REST APIs, Zod) Tj ET
+BT /F2 8.7 Tf 0.10 0.12 0.18 rg 42.0 511.0 Td (AI, Tools & Cloud:) Tj ET
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 132.0 511.0 Td (Gemini API, OpenAlex API, Git, GitHub, Vercel, Resend, Upstash Redis, Vitest, Web Crypto \(SHA-256\)) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 489.5 Td (SELECTED PROJECTS) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 485.5 m 570.0 485.5 l S
+BT /F2 9.6 Tf 0.08 0.10 0.16 rg 42.0 472.5 Td (EduEquity India) Tj ET
+BT /F1 8.1 Tf 0.38 0.42 0.50 rg 119.6 472.5 Td (|  TypeScript, React, OpenAlex API, Vercel) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 543.4 472.5 Td (GitHub) Tj ET
+BT /F1 8.2 Tf 0.60 0.64 0.72 rg 533.4 472.5 Td (|) Tj ET
+BT /F2 8.2 Tf 0.486 0.227 0.929 rg 510.8 472.5 Td (Live) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 460.3 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 460.3 Td (Built an interactive education-equity platform presenting UDISE+ 2024-25, NFHS-5, ASER 2024, and NEP 2020 indicators.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 449.1 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 449.1 Td (Integrated 18 OpenAlex studies \(APA copy\), 25 policy case studies \(1947-2026\), and an interactive state map.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 437.9 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 437.9 Td (Added searchable directory for 407 government institutions \(Cmd+K / Ctrl+K quick search\) and 24 national entrance exams.) Tj ET
+BT /F2 9.6 Tf 0.08 0.10 0.16 rg 42.0 420.2 Td (NyayaVault \(SIH MVP 2026\)) Tj ET
+BT /F1 8.1 Tf 0.38 0.42 0.50 rg 179.5 420.2 Td (|  TypeScript, Python, React 19, Three.js, Solidity, SHA-256) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 543.4 420.2 Td (GitHub) Tj ET
+BT /F1 8.2 Tf 0.60 0.64 0.72 rg 533.4 420.2 Td (|) Tj ET
+BT /F2 8.2 Tf 0.486 0.227 0.929 rg 510.8 420.2 Td (Live) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 408.0 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 408.0 Td (Developed a zero-trust digital custody prototype conforming to Bharatiya Sakshya Adhiniyam \(BSA\) 2023 \(Section 63\).) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 396.8 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 396.8 Td (Implemented FIPS 180-4 SHA-256 ingestion hashing, HMAC officer signatures, Merkle DAG proofs, and tamper-attack simulation.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 385.6 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 385.6 Td (Added automated BSA Sec. 63 certificate generation, zero-width steganographic watermarking, and Eco-Mode GPU throttling.) Tj ET
+BT /F2 9.6 Tf 0.08 0.10 0.16 rg 42.0 367.9 Td (Tracker Growth) Tj ET
+BT /F1 8.1 Tf 0.38 0.42 0.50 rg 124.5 367.9 Td (|  React 19, TypeScript, Tailwind CSS, Firebase, Gemini API, Express) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 543.4 367.9 Td (GitHub) Tj ET
+BT /F1 8.2 Tf 0.60 0.64 0.72 rg 533.4 367.9 Td (|) Tj ET
+BT /F2 8.2 Tf 0.486 0.227 0.929 rg 510.8 367.9 Td (Live) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 355.7 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 355.7 Td (Created an offline-ready productivity workspace combining daily execution boards, habit streaks \(7-day heatmap\), and OKRs.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 344.5 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 344.5 Td (Built a Deep Work focus timer with Web Audio ambient sound synthesis and multi-model Gemini AI task extraction.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 333.3 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 333.3 Td (Supported Firebase Firestore cloud sync, installable PWA / Android APK export, and CSV/JSON workspace portability.) Tj ET
+BT /F2 9.6 Tf 0.08 0.10 0.16 rg 42.0 315.6 Td (Polar Command \(SIH26060\)) Tj ET
+BT /F1 8.1 Tf 0.38 0.42 0.50 rg 177.2 315.6 Td (|  Next.js, TypeScript, Tailwind CSS, Vitest, Vercel) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 543.4 315.6 Td (GitHub) Tj ET
+BT /F1 8.2 Tf 0.60 0.64 0.72 rg 533.4 315.6 Td (|) Tj ET
+BT /F2 8.2 Tf 0.486 0.227 0.929 rg 510.8 315.6 Td (Live) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 303.4 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 303.4 Td (Contributed to an Antarctic Operational Digital Twin & Mission Control UI for India's Maitri and Bharati research stations.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 292.2 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 292.2 Td (Deployed production builds on Vercel with streamlined telemetry navigation and automated Vitest verification checks.) Tj ET
+BT /F2 9.6 Tf 0.08 0.10 0.16 rg 42.0 274.5 Td (Personal Developer Portfolio) Tj ET
+BT /F1 8.1 Tf 0.38 0.42 0.50 rg 182.0 274.5 Td (|  Next.js 15, React 19, TypeScript, Prisma, PostgreSQL, Resend, Upstash Redis) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 543.4 274.5 Td (GitHub) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 262.3 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 262.3 Td (Engineered a full-stack portfolio with protected Admin CMS, Prisma SQL migrations, Zod validation, and Resend email alerts.) Tj ET
+BT /F2 8.5 Tf 0.545 0.361 0.965 rg 48.0 251.1 Td (-) Tj ET
+BT /F1 8.4 Tf 0.20 0.23 0.30 rg 57.0 251.1 Td (Hardened with bcryptjs + jose HS256 JWT sessions, CSRF Origin checks, CSP/HSTS headers, and Upstash Redis rate limiting.) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 231.4 Td (GOOGLE SKILLS & CREDENTIALS) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 227.4 m 570.0 227.4 l S
+BT /F2 8.8 Tf 0.10 0.12 0.18 rg 42.0 214.4 Td (9 Verified Google Cloud Badges \(7 on Credly & 9 on Google Skills\)) Tj ET
+BT /F2 8.2 Tf 0.486 0.227 0.929 rg 544.8 214.4 Td (Credly) Tj ET
+BT /F1 8.2 Tf 0.60 0.64 0.72 rg 534.8 214.4 Td (|) Tj ET
+BT /F2 8.2 Tf 0.231 0.420 0.850 rg 480.0 214.4 Td (Google Skills) Tj ET
+BT /F1 8.4 Tf 0.22 0.25 0.32 rg 42.0 202.2 Td (Google Cloud Compute, Google AI Studio Prototypes, Kubernetes on Google Cloud, Speech & Language APIs, Multimodal Processing, Cloud) Tj ET
+BT /F1 8.4 Tf 0.22 0.25 0.32 rg 42.0 190.8 Td (Networking, Event-Driven Messaging & Automation, and Google Cloud Arcade milestones.) Tj ET
+BT /F2 10 Tf 0.388 0.247 0.788 rg 42.0 173.4 Td (DEVELOPMENT FOCUS) Tj ET
+0.78 0.81 0.89 RG 0.75 w 42.0 169.4 m 570.0 169.4 l S
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 42.0 156.4 Td (Full-Stack Web Engineering  |  Clean & Maintainable Code  |  Problem Solving & Debugging  |  Continuous Learning) Tj ET
+BT /F1 8.6 Tf 0.22 0.25 0.32 rg 42.0 144.2 Td (Active Smart India Hackathon \(SIH\) prototype builder focused on practical, accessible, and security-minded software.) Tj ET
+0.86 0.88 0.93 RG 0.6 w 42.0 34.0 m 570.0 34.0 l S
+BT /F1 7.6 Tf 0.48 0.52 0.60 rg 42.0 22.0 Td (Rahul Kumar Sharma - Software Developer Resume) Tj ET
+BT /F1 7.6 Tf 0.48 0.52 0.60 rg 487.2 22.0 Td (Updated December 2026) Tj ET
 endstream
 endobj
 5 0 obj
@@ -56,17 +120,81 @@ endobj
 6 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42.0 720.0 181.2 732.0] /Border [0 0 0] /A << /Type /Action /S /URI /URI (mailto:kumarsharmarahul881@gmail.com) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [195.2 720.0 263.7 732.0] /Border [0 0 0] /A << /Type /Action /S /URI /URI (tel:+918864030114) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42.0 707.0 146.1 718.0] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Rahulcoder-881) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [164.1 707.0 310.2 718.0] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/rahul-sharma-k252206/) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [328.2 707.0 433.7 718.0] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.instagram.com/kumarsr078/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [541.4 470.5 572.0 481.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Rahulcoder-881/eduequity-india) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [508.8 470.5 529.4 481.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://eduequity-india.vercel.app) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [541.4 418.2 572.0 429.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Rahulcoder-881/sih-mvp-2026) >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [508.8 418.2 529.4 429.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://rahulcoder-881.github.io/sih-mvp-2026/) >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [541.4 365.9 572.0 376.9] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Rahulcoder-881/Tracker) >> >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Link /Rect [508.8 365.9 529.4 376.9] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://tracker-amber-rho.vercel.app) >> >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [541.4 313.6 572.0 324.6] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Dharamveer2006/polar-command) >> >>
+endobj
+19 0 obj
+<< /Type /Annot /Subtype /Link /Rect [508.8 313.6 529.4 324.6] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://polar-command-five.vercel.app) >> >>
+endobj
+20 0 obj
+<< /Type /Annot /Subtype /Link /Rect [541.4 272.5 572.0 283.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Rahulcoder-881/rahul-kumar-sharma-portfolio) >> >>
+endobj
+21 0 obj
+<< /Type /Annot /Subtype /Link /Rect [542.8 212.4 572.0 223.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.credly.com/users/rahul-kumar-sharma.67c83448) >> >>
+endobj
+22 0 obj
+<< /Type /Annot /Subtype /Link /Rect [478.0 212.4 530.8 223.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.skills.google/public_profiles/2faa67b6-10c9-4d49-93cb-4b8d7cebcb93) >> >>
+endobj
 xref
-0 7
+0 23
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000251 00000 n 
-0000003256 00000 n 
-0000003326 00000 n 
+0000000370 00000 n 
+0000009812 00000 n 
+0000009882 00000 n 
+0000009957 00000 n 
+0000010128 00000 n 
+0000010281 00000 n 
+0000010449 00000 n 
+0000010635 00000 n 
+0000010809 00000 n 
+0000010995 00000 n 
+0000011166 00000 n 
+0000011349 00000 n 
+0000011532 00000 n 
+0000011710 00000 n 
+0000011883 00000 n 
+0000012067 00000 n 
+0000012241 00000 n 
+0000012440 00000 n 
+0000012633 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 23 /Root 1 0 R >>
 startxref
-3401
+12848
 %%EOF

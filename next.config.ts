@@ -4,7 +4,7 @@ const cspHeader = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.supabase.co https://lh3.googleusercontent.com",
+  "img-src 'self' data: blob: https://images.credly.com https://images.unsplash.com https://res.cloudinary.com https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.supabase.co https://lh3.googleusercontent.com",
   "font-src 'self' data:",
   "connect-src 'self'",
   "frame-src 'self'",
@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: false,
     remotePatterns: [
+      { protocol: "https", hostname: "images.credly.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "avatars.githubusercontent.com" },

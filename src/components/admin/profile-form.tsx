@@ -33,6 +33,7 @@ export function ProfileForm({ initial }: { initial: ProfileDTO }) {
         githubUrl: form.githubUrl,
         linkedinUrl: form.linkedinUrl,
         instagramUrl: form.instagramUrl,
+        googleSkillsUrl: form.googleSkillsUrl,
         resumeUrl: form.resumeUrl,
         profileImageUrl: form.profileImageUrl,
         isAvailable: form.isAvailable,
@@ -140,6 +141,15 @@ export function ProfileForm({ initial }: { initial: ProfileDTO }) {
         <div>
           <label className={labelClass}>Instagram URL</label>
           <input className={inputClass} value={form.instagramUrl ?? ""} onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })} />
+        </div>
+        <div>
+          <label className={labelClass}>Google Skills Profile URL</label>
+          <input
+            className={inputClass}
+            placeholder="https://www.cloudskillsboost.google/public_profiles/..."
+            value={form.googleSkillsUrl ?? ""}
+            onChange={(e) => setForm({ ...form, googleSkillsUrl: e.target.value })}
+          />
         </div>
         <div>
           <label className={labelClass}>Resume PDF Path or URL</label>

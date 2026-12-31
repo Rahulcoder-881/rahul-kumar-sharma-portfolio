@@ -7,7 +7,8 @@ import {
   DEFAULT_SERVICES,
   DEFAULT_SKILLS,
 } from "@/config/portfolio-defaults";
-import { isDatabaseConfigured } from "@/lib/env";
+import { fetchCredlyBadges } from "@/lib/credly";
+import { getCredlyUsername, getGoogleSkillsUrl, isDatabaseConfigured } from "@/lib/env";
 import { getPrisma } from "@/lib/prisma";
 import type {
   CertificationDTO,
@@ -25,13 +26,24 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
   const prisma = getPrisma();
 
   if (!prisma) {
+    let certs = DEFAULT_CERTIFICATIONS;
+    const credlyUser = getCredlyUsername();
+    if (credlyUser) {
+      const credlyRes = await fetchCredlyBadges(credlyUser);
+      if (credlyRes.ok && credlyRes.badges.length > 0) {
+        certs = credlyRes.badges;
+      }
+    }
+    const envGoogleSkills = getGoogleSkillsUrl();
     return {
-      profile: DEFAULT_PROFILE,
+      profile: envGoogleSkills
+        ? { ...DEFAULT_PROFILE, googleSkillsUrl: envGoogleSkills }
+        : DEFAULT_PROFILE,
       projects: DEFAULT_PROJECTS,
       skills: DEFAULT_SKILLS,
       education: DEFAULT_EDUCATION,
       experience: DEFAULT_EXPERIENCE,
-      certifications: DEFAULT_CERTIFICATIONS,
+      certifications: certs,
       services: DEFAULT_SERVICES,
       source: "defaults",
       dbConfigured,
@@ -82,6 +94,7 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
           githubUrl: profile.githubUrl,
           linkedinUrl: profile.linkedinUrl,
           instagramUrl: profile.instagramUrl,
+          googleSkillsUrl: profile.googleSkillsUrl ?? getGoogleSkillsUrl(),
           resumeUrl: profile.resumeUrl,
           profileImageUrl: profile.profileImageUrl,
           isAvailable: profile.isAvailable,
@@ -143,7 +156,7 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
       sortOrder: x.sortOrder,
     }));
 
-    const mappedCertifications: CertificationDTO[] = certifications.map((c) => ({
+    let mappedCertifications: CertificationDTO[] = certifications.map((c) => ({
       id: c.id,
       name: c.name,
       organization: c.organization,
@@ -153,6 +166,17 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
       isTemplate: c.isTemplate,
       sortOrder: c.sortOrder,
     }));
+
+    const onlyTemplates =
+      mappedCertifications.length === 0 ||
+      mappedCertifications.every((c) => c.isTemplate);
+    const credlyUser = getCredlyUsername();
+    if (onlyTemplates && credlyUser) {
+      const credlyRes = await fetchCredlyBadges(credlyUser);
+      if (credlyRes.ok && credlyRes.badges.length > 0) {
+        mappedCertifications = credlyRes.badges;
+      }
+    }
 
     return {
       profile: mappedProfile,

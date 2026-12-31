@@ -122,6 +122,7 @@ export const profileSchema = z.object({
   githubUrl: optionalUrlSchema,
   linkedinUrl: optionalUrlSchema,
   instagramUrl: optionalUrlSchema,
+  googleSkillsUrl: optionalUrlSchema,
   resumeUrl: optionalUrlSchema,
   profileImageUrl: optionalUrlSchema,
   isAvailable: z.boolean().default(false),

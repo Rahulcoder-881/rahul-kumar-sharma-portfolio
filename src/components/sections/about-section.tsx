@@ -73,13 +73,19 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
             <div className="card-premium overflow-hidden rounded-3xl p-2">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[var(--bg-primary)]">
                 {profileImg ? (
-                  <Image
-                    src={profileImg}
-                    alt={`${profile.fullName} — About`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover"
-                  />
+                  <>
+                    <Image
+                      src={profileImg}
+                      alt={`${profile.fullName} — About`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 460px"
+                      className="object-cover object-[50%_14%]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090F]/65 via-transparent to-[#08090F]/10"
+                    />
+                  </>
                 ) : (
                   <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
                     <div
