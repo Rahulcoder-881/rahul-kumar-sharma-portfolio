@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { assertAdminApi } from "@/lib/auth";
 import { isDatabaseConfigured } from "@/lib/env";
 import { getPrisma } from "@/lib/prisma";
+import { getPrismaErrorCode } from "@/lib/security";
 import {
   certificationSchema,
   educationSchema,
   experienceSchema,
+  idSchema,
   messageStatusSchema,
   profileSchema,
   projectSchema,
@@ -24,7 +26,7 @@ async function ensureAdminAndDb(): Promise<
   | { ok: false; result: ActionResult }
 > {
   const session = await assertAdminApi();
-  if (!session) {
+  if (!session || session.role !== "ADMIN") {
     return {
       ok: false,
       result: { success: false, message: "Unauthorized. Please sign in again." },
@@ -43,6 +45,11 @@ async function ensureAdminAndDb(): Promise<
   return { ok: true, prisma };
 }
 
+function validateId(id: string): string | null {
+  const parsed = idSchema.safeParse(id);
+  return parsed.success ? parsed.data : null;
+}
+
 function revalidateAll() {
   revalidatePath("/");
   revalidatePath("/admin");
@@ -54,6 +61,13 @@ function revalidateAll() {
   revalidatePath("/admin/certifications");
   revalidatePath("/admin/messages");
   revalidatePath("/sitemap.xml");
+}
+
+function mapMutationError(error: unknown, fallback: string, uniqueMessage?: string): string {
+  const code = getPrismaErrorCode(error);
+  if (code === "P2002" && uniqueMessage) return uniqueMessage;
+  if (code === "P2025") return "Record no longer exists.";
+  return fallback;
 }
 
 export async function updateProfileAction(raw: unknown): Promise<ActionResult> {
@@ -96,19 +110,35 @@ export async function saveProjectAction(raw: unknown): Promise<ActionResult> {
 
   const { id, ...data } = parsed.data;
   try {
+    let previousSlug: string | null = null;
     if (id) {
+      const existing = await gate.prisma.project.findUnique({
+        where: { id },
+        select: { slug: true },
+      });
+      if (!existing) {
+        return { success: false, message: "Project not found." };
+      }
+      previousSlug = existing.slug;
       await gate.prisma.project.update({ where: { id }, data });
     } else {
       await gate.prisma.project.create({ data });
     }
     revalidateAll();
     revalidatePath(`/projects/${data.slug}`);
+    if (previousSlug && previousSlug !== data.slug) {
+      revalidatePath(`/projects/${previousSlug}`);
+    }
     return { success: true, message: id ? "Project updated." : "Project created." };
   } catch (error) {
     console.error("[saveProjectAction]", error);
     return {
       success: false,
-      message: "Failed to save project. Ensure the slug is unique.",
+      message: mapMutationError(
+        error,
+        "Failed to save project.",
+        "A project with this slug already exists. Choose a unique slug."
+      ),
     };
   }
 }
@@ -116,14 +146,23 @@ export async function saveProjectAction(raw: unknown): Promise<ActionResult> {
 export async function deleteProjectAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
-  if (!id) return { success: false, message: "Invalid project ID." };
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid project ID." };
 
   try {
-    await gate.prisma.project.delete({ where: { id } });
+    const deleted = await gate.prisma.project.delete({
+      where: { id: safeId },
+      select: { slug: true },
+    });
     revalidateAll();
+    revalidatePath(`/projects/${deleted.slug}`);
     return { success: true, message: "Project deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete project." };
+  } catch (error) {
+    console.error("[deleteProjectAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete project."),
+    };
   }
 }
 
@@ -148,20 +187,35 @@ export async function saveSkillAction(raw: unknown): Promise<ActionResult> {
     }
     revalidateAll();
     return { success: true, message: id ? "Skill updated." : "Skill added." };
-  } catch {
-    return { success: false, message: "Failed to save skill. Skill name must be unique." };
+  } catch (error) {
+    console.error("[saveSkillAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(
+        error,
+        "Failed to save skill.",
+        "A skill with this name already exists."
+      ),
+    };
   }
 }
 
 export async function deleteSkillAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid skill ID." };
+
   try {
-    await gate.prisma.skill.delete({ where: { id } });
+    await gate.prisma.skill.delete({ where: { id: safeId } });
     revalidateAll();
     return { success: true, message: "Skill deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete skill." };
+  } catch (error) {
+    console.error("[deleteSkillAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete skill."),
+    };
   }
 }
 
@@ -186,20 +240,31 @@ export async function saveEducationAction(raw: unknown): Promise<ActionResult> {
     }
     revalidateAll();
     return { success: true, message: id ? "Education entry updated." : "Education entry added." };
-  } catch {
-    return { success: false, message: "Failed to save education entry." };
+  } catch (error) {
+    console.error("[saveEducationAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to save education entry."),
+    };
   }
 }
 
 export async function deleteEducationAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid education ID." };
+
   try {
-    await gate.prisma.education.delete({ where: { id } });
+    await gate.prisma.education.delete({ where: { id: safeId } });
     revalidateAll();
     return { success: true, message: "Education entry deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete education entry." };
+  } catch (error) {
+    console.error("[deleteEducationAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete education entry."),
+    };
   }
 }
 
@@ -224,20 +289,31 @@ export async function saveExperienceAction(raw: unknown): Promise<ActionResult> 
     }
     revalidateAll();
     return { success: true, message: id ? "Entry updated." : "Entry added." };
-  } catch {
-    return { success: false, message: "Failed to save experience entry." };
+  } catch (error) {
+    console.error("[saveExperienceAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to save experience entry."),
+    };
   }
 }
 
 export async function deleteExperienceAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid experience ID." };
+
   try {
-    await gate.prisma.experience.delete({ where: { id } });
+    await gate.prisma.experience.delete({ where: { id: safeId } });
     revalidateAll();
     return { success: true, message: "Entry deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete entry." };
+  } catch (error) {
+    console.error("[deleteExperienceAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete entry."),
+    };
   }
 }
 
@@ -262,20 +338,31 @@ export async function saveCertificationAction(raw: unknown): Promise<ActionResul
     }
     revalidateAll();
     return { success: true, message: id ? "Certification updated." : "Certification added." };
-  } catch {
-    return { success: false, message: "Failed to save certification." };
+  } catch (error) {
+    console.error("[saveCertificationAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to save certification."),
+    };
   }
 }
 
 export async function deleteCertificationAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid certification ID." };
+
   try {
-    await gate.prisma.certification.delete({ where: { id } });
+    await gate.prisma.certification.delete({ where: { id: safeId } });
     revalidateAll();
     return { success: true, message: "Certification deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete certification." };
+  } catch (error) {
+    console.error("[deleteCertificationAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete certification."),
+    };
   }
 }
 
@@ -295,19 +382,30 @@ export async function updateMessageStatusAction(raw: unknown): Promise<ActionRes
     });
     revalidateAll();
     return { success: true, message: `Message marked as ${parsed.data.status.toLowerCase()}.` };
-  } catch {
-    return { success: false, message: "Failed to update message status." };
+  } catch (error) {
+    console.error("[updateMessageStatusAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to update message status."),
+    };
   }
 }
 
 export async function deleteMessageAction(id: string): Promise<ActionResult> {
   const gate = await ensureAdminAndDb();
   if (!gate.ok) return gate.result;
+  const safeId = validateId(id);
+  if (!safeId) return { success: false, message: "Invalid message ID." };
+
   try {
-    await gate.prisma.contactMessage.delete({ where: { id } });
+    await gate.prisma.contactMessage.delete({ where: { id: safeId } });
     revalidateAll();
     return { success: true, message: "Message deleted." };
-  } catch {
-    return { success: false, message: "Failed to delete message." };
+  } catch (error) {
+    console.error("[deleteMessageAction]", error);
+    return {
+      success: false,
+      message: mapMutationError(error, "Failed to delete message."),
+    };
   }
 }

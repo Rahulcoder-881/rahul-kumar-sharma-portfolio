@@ -9,6 +9,10 @@ interface SendContactEmailParams {
   message: string;
 }
 
+function stripHeaderBreaks(input: string): string {
+  return input.replace(/[\r\n\0]+/g, " ").trim();
+}
+
 export async function sendContactEmail(
   params: SendContactEmailParams
 ): Promise<{ sent: boolean; reason?: string }> {
@@ -23,9 +27,13 @@ export async function sendContactEmail(
 
   const resend = new Resend(process.env.RESEND_API_KEY);
 
-  const safeName = escapeHtml(params.fullName);
-  const safeEmail = escapeHtml(params.email);
-  const safeSubject = escapeHtml(params.subject);
+  const cleanName = stripHeaderBreaks(params.fullName);
+  const cleanEmail = stripHeaderBreaks(params.email);
+  const cleanSubject = stripHeaderBreaks(params.subject);
+
+  const safeName = escapeHtml(cleanName);
+  const safeEmail = escapeHtml(cleanEmail);
+  const safeSubject = escapeHtml(cleanSubject);
   const safeMessage = escapeHtml(params.message).replace(/\n/g, "<br/>");
 
   const html = `
@@ -46,10 +54,10 @@ export async function sendContactEmail(
     const { error } = await resend.emails.send({
       from: getContactSender(),
       to: [recipient],
-      replyTo: params.email,
-      subject: `[Portfolio] ${params.subject}`,
+      replyTo: cleanEmail,
+      subject: `[Portfolio] ${cleanSubject}`,
       html,
-      text: `From: ${params.fullName} <${params.email}>\nSubject: ${params.subject}\n\n${params.message}`,
+      text: `From: ${cleanName} <${cleanEmail}>\nSubject: ${cleanSubject}\n\n${params.message}`,
     });
 
     if (error) {

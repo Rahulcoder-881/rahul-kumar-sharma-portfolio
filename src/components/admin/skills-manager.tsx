@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteSkillAction, saveSkillAction } from "@/actions/admin";
@@ -23,6 +24,7 @@ const EMPTY: SkillDTO = {
 };
 
 export function SkillsManager({ initial }: { initial: SkillDTO[] }) {
+  const router = useRouter();
   const [editing, setEditing] = React.useState<SkillDTO | null>(null);
   const [busy, setBusy] = React.useState(false);
 
@@ -30,27 +32,42 @@ export function SkillsManager({ initial }: { initial: SkillDTO[] }) {
     e.preventDefault();
     if (!editing) return;
     setBusy(true);
-    const res = await saveSkillAction({
-      ...editing,
-      id: editing.id || undefined,
-      proficiency: editing.proficiency || null,
-    });
-    setBusy(false);
-    if (res.success) {
-      toast.success(res.message);
-      setEditing(null);
-    } else {
-      toast.error(res.message);
+    try {
+      const res = await saveSkillAction({
+        ...editing,
+        id: editing.id || undefined,
+        proficiency: editing.proficiency || null,
+      });
+      if (res.success) {
+        toast.success(res.message);
+        setEditing(null);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while saving skill.");
+    } finally {
+      setBusy(false);
     }
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Remove this skill?")) return;
     setBusy(true);
-    const res = await deleteSkillAction(id);
-    setBusy(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteSkillAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while removing skill.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputClass =
@@ -84,6 +101,15 @@ export function SkillsManager({ initial }: { initial: SkillDTO[] }) {
             <input className={inputClass} placeholder="Icon key (code, terminal, database, server, globe)" value={editing.iconKey} onChange={(e) => setEditing({ ...editing, iconKey: e.target.value })} />
           </div>
           <input className={inputClass} placeholder="Short description" required value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} />
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={editing.isVisible}
+              onChange={(e) => setEditing({ ...editing, isVisible: e.target.checked })}
+              className="accent-[#8B5CF6]"
+            />
+            Visible on public portfolio
+          </label>
           <div className="flex items-center gap-3">
             <button type="submit" disabled={busy} className="accent-button inline-flex items-center gap-2 rounded-xl px-5 py-2 text-xs font-semibold">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
@@ -101,6 +127,7 @@ export function SkillsManager({ initial }: { initial: SkillDTO[] }) {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-sm">{s.name}</span>
                 <Badge>{SKILL_CATEGORY_LABELS[s.category]}</Badge>
+                {!s.isVisible && <Badge variant="amber">Hidden</Badge>}
               </div>
               <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">{s.description}</p>
             </div>

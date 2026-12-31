@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteExperienceAction, saveExperienceAction } from "@/actions/admin";
@@ -24,6 +25,7 @@ const EMPTY: ExperienceDTO = {
 };
 
 export function ExperienceManager({ initial }: { initial: ExperienceDTO[] }) {
+  const router = useRouter();
   const [editing, setEditing] = React.useState<ExperienceDTO | null>(null);
   const [highlightsText, setHighlightsText] = React.useState("");
   const [busy, setBusy] = React.useState(false);
@@ -37,31 +39,44 @@ export function ExperienceManager({ initial }: { initial: ExperienceDTO[] }) {
     e.preventDefault();
     if (!editing) return;
     setBusy(true);
-    const res = await saveExperienceAction({
-      id: editing.id || undefined,
-      title: editing.title,
-      organization: editing.organization || null,
-      period: editing.period,
-      type: editing.type,
-      description: editing.description,
-      highlights: highlightsText.split("\n").map((l) => l.trim()).filter(Boolean),
-      isTemplate: editing.isTemplate,
-      sortOrder: editing.sortOrder,
-    });
-    setBusy(false);
-    if (res.success) {
-      toast.success(res.message);
-      setEditing(null);
-    } else toast.error(res.message);
+    try {
+      const res = await saveExperienceAction({
+        id: editing.id || undefined,
+        title: editing.title,
+        organization: editing.organization || null,
+        period: editing.period,
+        type: editing.type,
+        description: editing.description,
+        highlights: highlightsText.split("\n").map((l) => l.trim()).filter(Boolean),
+        isTemplate: editing.isTemplate,
+        sortOrder: editing.sortOrder,
+      });
+      if (res.success) {
+        toast.success(res.message);
+        setEditing(null);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while saving entry.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Delete this entry?")) return;
     setBusy(true);
-    const res = await deleteExperienceAction(id);
-    setBusy(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteExperienceAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while deleting entry.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputClass =

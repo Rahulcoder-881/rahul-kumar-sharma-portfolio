@@ -38,6 +38,10 @@ enum MessageStatus {
   SPAM
 }
 
+enum AdminRole {
+  ADMIN
+}
+
 model Profile {
   id                String   @id @default(cuid())
   slug              String   @unique @default("primary")
@@ -161,14 +165,15 @@ model ContactMessage {
   updatedAt DateTime      @updatedAt
 
   @@index([status, createdAt])
+  @@index([createdAt])
 }
 
 model AdminUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String   @default("Rahul Kumar Sharma")
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String    @default("Rahul Kumar Sharma")
   passwordHash String
-  role         String   @default("ADMIN")
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         AdminRole @default(ADMIN)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }

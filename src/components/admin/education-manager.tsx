@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteEducationAction, saveEducationAction } from "@/actions/admin";
@@ -21,6 +22,7 @@ const EMPTY: EducationDTO = {
 };
 
 export function EducationManager({ initial }: { initial: EducationDTO[] }) {
+  const router = useRouter();
   const [editing, setEditing] = React.useState<EducationDTO | null>(null);
   const [courseworkText, setCourseworkText] = React.useState("");
   const [achievementsText, setAchievementsText] = React.useState("");
@@ -36,31 +38,44 @@ export function EducationManager({ initial }: { initial: EducationDTO[] }) {
     ev.preventDefault();
     if (!editing) return;
     setBusy(true);
-    const res = await saveEducationAction({
-      id: editing.id || undefined,
-      institution: editing.institution,
-      degree: editing.degree,
-      course: editing.course || null,
-      academicYear: editing.academicYear,
-      coursework: parseCsvList(courseworkText),
-      achievements: achievementsText.split("\n").map((l) => l.trim()).filter(Boolean),
-      isTemplate: editing.isTemplate,
-      sortOrder: editing.sortOrder,
-    });
-    setBusy(false);
-    if (res.success) {
-      toast.success(res.message);
-      setEditing(null);
-    } else toast.error(res.message);
+    try {
+      const res = await saveEducationAction({
+        id: editing.id || undefined,
+        institution: editing.institution,
+        degree: editing.degree,
+        course: editing.course || null,
+        academicYear: editing.academicYear,
+        coursework: parseCsvList(courseworkText),
+        achievements: achievementsText.split("\n").map((l) => l.trim()).filter(Boolean),
+        isTemplate: editing.isTemplate,
+        sortOrder: editing.sortOrder,
+      });
+      if (res.success) {
+        toast.success(res.message);
+        setEditing(null);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while saving education entry.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Delete this education entry?")) return;
     setBusy(true);
-    const res = await deleteEducationAction(id);
-    setBusy(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteEducationAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while deleting education entry.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputClass =

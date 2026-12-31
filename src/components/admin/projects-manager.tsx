@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteProjectAction, saveProjectAction } from "@/actions/admin";
@@ -30,6 +31,7 @@ const EMPTY: ProjectDTO = {
 };
 
 export function ProjectsManager({ initial }: { initial: ProjectDTO[] }) {
+  const router = useRouter();
   const [editing, setEditing] = React.useState<ProjectDTO | null>(null);
   const [techInput, setTechInput] = React.useState("");
   const [featInput, setFeatInput] = React.useState("");
@@ -51,38 +53,53 @@ export function ProjectsManager({ initial }: { initial: ProjectDTO[] }) {
     e.preventDefault();
     if (!editing) return;
     setBusy(true);
-    const res = await saveProjectAction({
-      id: editing.id || undefined,
-      title: editing.title,
-      slug: editing.slug || slugify(editing.title),
-      shortDescription: editing.shortDescription,
-      fullDescription: editing.fullDescription,
-      category: editing.category,
-      techStack: parseCsvList(techInput),
-      features: featInput.split("\n").map((l) => l.trim()).filter(Boolean),
-      thumbnailUrl: editing.thumbnailUrl || null,
-      githubUrl: editing.githubUrl || null,
-      liveUrl: editing.liveUrl || null,
-      isFeatured: editing.isFeatured,
-      isTemplate: editing.isTemplate,
-      sortOrder: editing.sortOrder,
-    });
-    setBusy(false);
-    if (res.success) {
-      toast.success(res.message);
-      setEditing(null);
-    } else {
-      toast.error(res.message);
+    try {
+      const res = await saveProjectAction({
+        id: editing.id || undefined,
+        title: editing.title,
+        slug: editing.slug || slugify(editing.title),
+        shortDescription: editing.shortDescription,
+        fullDescription: editing.fullDescription,
+        category: editing.category,
+        techStack: parseCsvList(techInput),
+        features: featInput.split("\n").map((l) => l.trim()).filter(Boolean),
+        thumbnailUrl: editing.thumbnailUrl || null,
+        githubUrl: editing.githubUrl || null,
+        liveUrl: editing.liveUrl || null,
+        isFeatured: editing.isFeatured,
+        isTemplate: editing.isTemplate,
+        sortOrder: editing.sortOrder,
+      });
+      if (res.success) {
+        toast.success(res.message);
+        setEditing(null);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while saving project.");
+    } finally {
+      setBusy(false);
     }
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Delete this project?")) return;
     setBusy(true);
-    const res = await deleteProjectAction(id);
-    setBusy(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteProjectAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while deleting project.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputClass =

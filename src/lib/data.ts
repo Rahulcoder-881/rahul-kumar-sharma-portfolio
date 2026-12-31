@@ -60,6 +60,8 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
         }),
       ]);
 
+    // Respect real database state even when tables are intentionally emptied in Admin.
+    // Only fall back to DEFAULT_PROFILE if no primary profile row has been seeded yet.
     const mappedProfile: ProfileDTO = profile
       ? {
           id: profile.id,
@@ -86,84 +88,69 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
         }
       : DEFAULT_PROFILE;
 
-    const mappedProjects: ProjectDTO[] =
-      projects.length > 0
-        ? projects.map((p) => ({
-            id: p.id,
-            slug: p.slug,
-            title: p.title,
-            shortDescription: p.shortDescription,
-            fullDescription: p.fullDescription,
-            category: p.category,
-            techStack: p.techStack,
-            features: p.features,
-            thumbnailUrl: p.thumbnailUrl,
-            githubUrl: p.githubUrl,
-            liveUrl: p.liveUrl,
-            isFeatured: p.isFeatured,
-            isTemplate: p.isTemplate,
-            sortOrder: p.sortOrder,
-            createdAt: p.createdAt.toISOString(),
-          }))
-        : DEFAULT_PROJECTS;
+    const mappedProjects: ProjectDTO[] = projects.map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      shortDescription: p.shortDescription,
+      fullDescription: p.fullDescription,
+      category: p.category,
+      techStack: p.techStack,
+      features: p.features,
+      thumbnailUrl: p.thumbnailUrl,
+      githubUrl: p.githubUrl,
+      liveUrl: p.liveUrl,
+      isFeatured: p.isFeatured,
+      isTemplate: p.isTemplate,
+      sortOrder: p.sortOrder,
+      createdAt: p.createdAt.toISOString(),
+    }));
 
-    const mappedSkills: SkillDTO[] =
-      skills.length > 0
-        ? skills.map((s) => ({
-            id: s.id,
-            name: s.name,
-            category: s.category,
-            description: s.description,
-            proficiency: s.proficiency,
-            iconKey: s.iconKey,
-            isVisible: s.isVisible,
-            sortOrder: s.sortOrder,
-          }))
-        : DEFAULT_SKILLS;
+    const mappedSkills: SkillDTO[] = skills.map((s) => ({
+      id: s.id,
+      name: s.name,
+      category: s.category,
+      description: s.description,
+      proficiency: s.proficiency,
+      iconKey: s.iconKey,
+      isVisible: s.isVisible,
+      sortOrder: s.sortOrder,
+    }));
 
-    const mappedEducation: EducationDTO[] =
-      education.length > 0
-        ? education.map((e) => ({
-            id: e.id,
-            institution: e.institution,
-            degree: e.degree,
-            course: e.course,
-            academicYear: e.academicYear,
-            coursework: e.coursework,
-            achievements: e.achievements,
-            isTemplate: e.isTemplate,
-            sortOrder: e.sortOrder,
-          }))
-        : DEFAULT_EDUCATION;
+    const mappedEducation: EducationDTO[] = education.map((e) => ({
+      id: e.id,
+      institution: e.institution,
+      degree: e.degree,
+      course: e.course,
+      academicYear: e.academicYear,
+      coursework: e.coursework,
+      achievements: e.achievements,
+      isTemplate: e.isTemplate,
+      sortOrder: e.sortOrder,
+    }));
 
-    const mappedExperience: ExperienceDTO[] =
-      experience.length > 0
-        ? experience.map((x) => ({
-            id: x.id,
-            title: x.title,
-            organization: x.organization,
-            period: x.period,
-            type: x.type,
-            description: x.description,
-            highlights: x.highlights,
-            isTemplate: x.isTemplate,
-            sortOrder: x.sortOrder,
-          }))
-        : DEFAULT_EXPERIENCE;
+    const mappedExperience: ExperienceDTO[] = experience.map((x) => ({
+      id: x.id,
+      title: x.title,
+      organization: x.organization,
+      period: x.period,
+      type: x.type,
+      description: x.description,
+      highlights: x.highlights,
+      isTemplate: x.isTemplate,
+      sortOrder: x.sortOrder,
+    }));
 
-    const mappedCertifications: CertificationDTO[] =
-      certifications.length > 0
-        ? certifications.map((c) => ({
-            id: c.id,
-            name: c.name,
-            organization: c.organization,
-            issueDate: c.issueDate,
-            imageUrl: c.imageUrl,
-            verifyUrl: c.verifyUrl,
-            isTemplate: c.isTemplate,
-            sortOrder: c.sortOrder,
-          }))
-        : DEFAULT_CERTIFICATIONS;
+    const mappedCertifications: CertificationDTO[] = certifications.map((c) => ({
+      id: c.id,
+      name: c.name,
+      organization: c.organization,
+      issueDate: c.issueDate,
+      imageUrl: c.imageUrl,
+      verifyUrl: c.verifyUrl,
+      isTemplate: c.isTemplate,
+      sortOrder: c.sortOrder,
+    }));
 
     return {
       profile: mappedProfile,
@@ -177,7 +164,7 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
       dbConfigured,
     };
   } catch (error) {
-    console.error("[Portfolio Data] Falling back to defaults:", error);
+    console.error("[Portfolio Data] Database query failed, using defaults:", error);
     return {
       profile: DEFAULT_PROFILE,
       projects: DEFAULT_PROJECTS,
@@ -192,32 +179,60 @@ export async function getPortfolioData(): Promise<PortfolioBundle> {
   }
 }
 
+export async function getAdminSkills(): Promise<SkillDTO[]> {
+  const prisma = getPrisma();
+  if (!prisma) {
+    return DEFAULT_SKILLS;
+  }
+  try {
+    const rows = await prisma.skill.findMany({
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    });
+    return rows.map((s) => ({
+      id: s.id,
+      name: s.name,
+      category: s.category,
+      description: s.description,
+      proficiency: s.proficiency,
+      iconKey: s.iconKey,
+      isVisible: s.isVisible,
+      sortOrder: s.sortOrder,
+    }));
+  } catch (error) {
+    console.error("[getAdminSkills] DB error:", error);
+    return [];
+  }
+}
+
 export async function getProjectBySlug(slug: string): Promise<ProjectDTO | null> {
   const prisma = getPrisma();
   if (prisma) {
     try {
       const p = await prisma.project.findUnique({ where: { slug } });
-      if (p) {
-        return {
-          id: p.id,
-          slug: p.slug,
-          title: p.title,
-          shortDescription: p.shortDescription,
-          fullDescription: p.fullDescription,
-          category: p.category,
-          techStack: p.techStack,
-          features: p.features,
-          thumbnailUrl: p.thumbnailUrl,
-          githubUrl: p.githubUrl,
-          liveUrl: p.liveUrl,
-          isFeatured: p.isFeatured,
-          isTemplate: p.isTemplate,
-          sortOrder: p.sortOrder,
-          createdAt: p.createdAt.toISOString(),
-        };
+      if (!p) {
+        // When DB is reachable and record does not exist, truthfully return null (404)
+        return null;
       }
+      return {
+        id: p.id,
+        slug: p.slug,
+        title: p.title,
+        shortDescription: p.shortDescription,
+        fullDescription: p.fullDescription,
+        category: p.category,
+        techStack: p.techStack,
+        features: p.features,
+        thumbnailUrl: p.thumbnailUrl,
+        githubUrl: p.githubUrl,
+        liveUrl: p.liveUrl,
+        isFeatured: p.isFeatured,
+        isTemplate: p.isTemplate,
+        sortOrder: p.sortOrder,
+        createdAt: p.createdAt.toISOString(),
+      };
     } catch (error) {
       console.error("[Project lookup] DB error:", error);
+      return null;
     }
   }
   return DEFAULT_PROJECTS.find((p) => p.slug === slug) ?? null;
@@ -231,10 +246,11 @@ export async function getAllProjectSlugs(): Promise<string[]> {
 export async function getAdminMessages(): Promise<{
   messages: ContactMessageDTO[];
   dbConfigured: boolean;
+  dbError: boolean;
 }> {
   const prisma = getPrisma();
   if (!prisma) {
-    return { messages: [], dbConfigured: false };
+    return { messages: [], dbConfigured: false, dbError: false };
   }
   try {
     const rows = await prisma.contactMessage.findMany({
@@ -242,6 +258,7 @@ export async function getAdminMessages(): Promise<{
     });
     return {
       dbConfigured: true,
+      dbError: false,
       messages: rows.map((r) => ({
         id: r.id,
         fullName: r.fullName,
@@ -255,7 +272,7 @@ export async function getAdminMessages(): Promise<{
     };
   } catch (error) {
     console.error("[Admin messages] DB error:", error);
-    return { messages: [], dbConfigured: true };
+    return { messages: [], dbConfigured: true, dbError: true };
   }
 }
 
@@ -264,6 +281,7 @@ export async function getAdminStats() {
   if (!prisma) {
     return {
       dbConfigured: false,
+      dbError: false,
       projects: DEFAULT_PROJECTS.length,
       skills: DEFAULT_SKILLS.length,
       education: DEFAULT_EDUCATION.length,
@@ -286,6 +304,7 @@ export async function getAdminStats() {
       ]);
     return {
       dbConfigured: true,
+      dbError: false,
       projects,
       skills,
       education,
@@ -294,9 +313,11 @@ export async function getAdminStats() {
       messages,
       unreadMessages,
     };
-  } catch {
+  } catch (error) {
+    console.error("[getAdminStats] DB error:", error);
     return {
       dbConfigured: true,
+      dbError: true,
       projects: 0,
       skills: 0,
       education: 0,

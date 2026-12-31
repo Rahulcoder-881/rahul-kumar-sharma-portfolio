@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, Mail, ShieldAlert, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteMessageAction, updateMessageStatusAction } from "@/actions/admin";
@@ -11,27 +12,48 @@ import type { ContactMessageDTO, MessageStatusValue } from "@/types/portfolio";
 export function MessagesManager({
   messages,
   dbConfigured,
+  dbError = false,
 }: {
   messages: ContactMessageDTO[];
   dbConfigured: boolean;
+  dbError?: boolean;
 }) {
+  const router = useRouter();
   const [busyId, setBusyId] = React.useState<string | null>(null);
 
   async function setStatus(id: string, status: MessageStatusValue) {
     setBusyId(id);
-    const res = await updateMessageStatusAction({ id, status });
-    setBusyId(null);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await updateMessageStatusAction({ id, status });
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while updating message.");
+    } finally {
+      setBusyId(null);
+    }
   }
 
   async function remove(id: string) {
     if (!confirm("Permanently delete this message?")) return;
     setBusyId(id);
-    const res = await deleteMessageAction(id);
-    setBusyId(null);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteMessageAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while deleting message.");
+    } finally {
+      setBusyId(null);
+    }
   }
 
   return (
@@ -42,6 +64,15 @@ export function MessagesManager({
           Review inquiries stored in Supabase PostgreSQL, flag spam, and remove unwanted entries.
         </p>
       </div>
+
+      {dbError && (
+        <div className="card-premium flex items-start gap-3 rounded-2xl border-rose-500/35 bg-rose-500/10 p-5 text-sm text-rose-400">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+          <p>
+            Unable to query contact messages from PostgreSQL. Verify your <code className="font-mono">DATABASE_URL</code>, network access, and Prisma schema migrations.
+          </p>
+        </div>
+      )}
 
       {!dbConfigured && (
         <div className="card-premium flex items-start gap-3 rounded-2xl border-amber-500/35 bg-amber-500/10 p-5 text-sm text-amber-700 dark:text-amber-200">

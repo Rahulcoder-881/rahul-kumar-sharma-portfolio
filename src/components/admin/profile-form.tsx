@@ -1,42 +1,53 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { updateProfileAction } from "@/actions/admin";
 import type { ProfileDTO } from "@/types/portfolio";
 
 export function ProfileForm({ initial }: { initial: ProfileDTO }) {
+  const router = useRouter();
   const [form, setForm] = React.useState(initial);
   const [saving, setSaving] = React.useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const res = await updateProfileAction({
-      fullName: form.fullName,
-      brandLogo: form.brandLogo,
-      professionalTitle: form.professionalTitle,
-      headline: form.headline,
-      shortIntro: form.shortIntro,
-      heroDescription: form.heroDescription,
-      aboutDescription: form.aboutDescription,
-      journeySummary: form.journeySummary,
-      goalsSummary: form.goalsSummary,
-      approachSummary: form.approachSummary,
-      location: form.location,
-      email: form.email,
-      githubUrl: form.githubUrl,
-      linkedinUrl: form.linkedinUrl,
-      resumeUrl: form.resumeUrl,
-      profileImageUrl: form.profileImageUrl,
-      isAvailable: form.isAvailable,
-      availabilityLabel: form.availabilityLabel,
-      experienceMode: form.experienceMode === "experience" ? "experience" : "journey",
-    });
-    setSaving(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await updateProfileAction({
+        fullName: form.fullName,
+        brandLogo: form.brandLogo,
+        professionalTitle: form.professionalTitle,
+        headline: form.headline,
+        shortIntro: form.shortIntro,
+        heroDescription: form.heroDescription,
+        aboutDescription: form.aboutDescription,
+        journeySummary: form.journeySummary,
+        goalsSummary: form.goalsSummary,
+        approachSummary: form.approachSummary,
+        location: form.location,
+        email: form.email,
+        githubUrl: form.githubUrl,
+        linkedinUrl: form.linkedinUrl,
+        resumeUrl: form.resumeUrl,
+        profileImageUrl: form.profileImageUrl,
+        isAvailable: form.isAvailable,
+        availabilityLabel: form.availabilityLabel,
+        experienceMode: form.experienceMode === "experience" ? "experience" : "journey",
+      });
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error("Network error while saving profile.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const inputClass =

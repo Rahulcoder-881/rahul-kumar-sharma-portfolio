@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteCertificationAction, saveCertificationAction } from "@/actions/admin";
@@ -19,6 +20,7 @@ const EMPTY: CertificationDTO = {
 };
 
 export function CertificationsManager({ initial }: { initial: CertificationDTO[] }) {
+  const router = useRouter();
   const [editing, setEditing] = React.useState<CertificationDTO | null>(null);
   const [busy, setBusy] = React.useState(false);
 
@@ -26,30 +28,43 @@ export function CertificationsManager({ initial }: { initial: CertificationDTO[]
     e.preventDefault();
     if (!editing) return;
     setBusy(true);
-    const res = await saveCertificationAction({
-      id: editing.id || undefined,
-      name: editing.name,
-      organization: editing.organization,
-      issueDate: editing.issueDate,
-      imageUrl: editing.imageUrl || null,
-      verifyUrl: editing.verifyUrl || null,
-      isTemplate: editing.isTemplate,
-      sortOrder: editing.sortOrder,
-    });
-    setBusy(false);
-    if (res.success) {
-      toast.success(res.message);
-      setEditing(null);
-    } else toast.error(res.message);
+    try {
+      const res = await saveCertificationAction({
+        id: editing.id || undefined,
+        name: editing.name,
+        organization: editing.organization,
+        issueDate: editing.issueDate,
+        imageUrl: editing.imageUrl || null,
+        verifyUrl: editing.verifyUrl || null,
+        isTemplate: editing.isTemplate,
+        sortOrder: editing.sortOrder,
+      });
+      if (res.success) {
+        toast.success(res.message);
+        setEditing(null);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while saving certification.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Delete this certification?")) return;
     setBusy(true);
-    const res = await deleteCertificationAction(id);
-    setBusy(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    try {
+      const res = await deleteCertificationAction(id);
+      if (res.success) {
+        toast.success(res.message);
+        router.refresh();
+      } else toast.error(res.message);
+    } catch {
+      toast.error("Network error while deleting certification.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputClass =
