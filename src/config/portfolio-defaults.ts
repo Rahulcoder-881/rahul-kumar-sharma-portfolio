@@ -323,7 +323,7 @@ export const DEFAULT_PROJECTS: ProjectDTO[] = [
     ],
     thumbnailUrl: "/images/project-frontend-ui.jpg",
     githubUrl: "https://github.com/Rahulcoder-881/rahul-kumar-sharma-portfolio",
-    liveUrl: null,
+    liveUrl: "https://rahul-kumar-sharma-portfolio.vercel.app",
     isFeatured: false,
     isTemplate: false,
     sortOrder: 5,

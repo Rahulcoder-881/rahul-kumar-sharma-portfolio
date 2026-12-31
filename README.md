@@ -13,6 +13,9 @@
 [![PostgreSQL](https://img.shields.io/badge/Supabase-PostgreSQL-08090F?style=for-the-badge&logo=postgresql&logoColor=3B82F6)](https://supabase.com/)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-08090F?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
+[![Live Demo](https://img.shields.io/badge/Live_Portfolio-rahul--kumar--sharma--portfolio.vercel.app-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://rahul-kumar-sharma-portfolio.vercel.app)
+
+[Live Portfolio](https://rahul-kumar-sharma-portfolio.vercel.app) ·
 [GitHub](https://github.com/Rahulcoder-881) ·
 [LinkedIn](https://www.linkedin.com/in/rahul-sharma-k252206/) ·
 [Instagram](https://www.instagram.com/kumarsr078/) ·
@@ -67,7 +70,7 @@ Personal software developer portfolio for **Rahul Kumar Sharma**, crafted with a
 | **NyayaVault (SIH MVP 2026)** | Backend | [GitHub](https://github.com/Rahulcoder-881/sih-mvp-2026) | [Live Preview](https://rahulcoder-881.github.io/sih-mvp-2026/) |
 | **Tracker Growth** | Web Development | [GitHub](https://github.com/Rahulcoder-881/Tracker) | [tracker-amber-rho.vercel.app](https://tracker-amber-rho.vercel.app) |
 | **Polar Command (SIH26060)** | Frontend | [GitHub](https://github.com/Dharamveer2006/polar-command) | [polar-command-five.vercel.app](https://polar-command-five.vercel.app) |
-| **Personal Developer Portfolio** | Frontend | [GitHub](https://github.com/Rahulcoder-881/rahul-kumar-sharma-portfolio) | Vercel Deployment |
+| **Personal Developer Portfolio** | Frontend | [GitHub](https://github.com/Rahulcoder-881/rahul-kumar-sharma-portfolio) | [rahul-kumar-sharma-portfolio.vercel.app](https://rahul-kumar-sharma-portfolio.vercel.app) |
 
 ---
 
