@@ -29,8 +29,10 @@ export function ProfileForm({ initial }: { initial: ProfileDTO }) {
         approachSummary: form.approachSummary,
         location: form.location,
         email: form.email,
+        phone: form.phone,
         githubUrl: form.githubUrl,
         linkedinUrl: form.linkedinUrl,
+        instagramUrl: form.instagramUrl,
         resumeUrl: form.resumeUrl,
         profileImageUrl: form.profileImageUrl,
         isAvailable: form.isAvailable,
@@ -124,12 +126,20 @@ export function ProfileForm({ initial }: { initial: ProfileDTO }) {
           <input className={inputClass} value={form.email ?? ""} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         </div>
         <div>
+          <label className={labelClass}>Phone Number</label>
+          <input className={inputClass} value={form.phone ?? ""} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+        </div>
+        <div>
           <label className={labelClass}>GitHub URL</label>
           <input className={inputClass} value={form.githubUrl ?? ""} onChange={(e) => setForm({ ...form, githubUrl: e.target.value })} />
         </div>
         <div>
           <label className={labelClass}>LinkedIn URL</label>
           <input className={inputClass} value={form.linkedinUrl ?? ""} onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })} />
+        </div>
+        <div>
+          <label className={labelClass}>Instagram URL</label>
+          <input className={inputClass} value={form.instagramUrl ?? ""} onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })} />
         </div>
         <div>
           <label className={labelClass}>Resume PDF Path or URL</label>

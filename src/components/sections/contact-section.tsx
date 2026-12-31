@@ -6,16 +6,18 @@ import {
   AlertCircle,
   CheckCircle2,
   Github,
+  Instagram,
   Linkedin,
   Loader2,
   Mail,
   MapPin,
+  Phone,
   Send,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHeader } from "@/components/ui/section-header";
 import { contactFormSchema } from "@/lib/validations";
-import { getSafeHref, isPlaceholder } from "@/lib/utils";
+import { formatTelHref, getSafeHref, isPlaceholder } from "@/lib/utils";
 import type { ProfileDTO } from "@/types/portfolio";
 
 type FieldErrors = Partial<
@@ -39,7 +41,9 @@ export function ContactSection({ profile }: { profile: ProfileDTO }) {
 
   const github = getSafeHref(profile.githubUrl);
   const linkedin = getSafeHref(profile.linkedinUrl);
+  const instagram = getSafeHref(profile.instagramUrl);
   const hasEmail = profile.email && !isPlaceholder(profile.email);
+  const telHref = formatTelHref(profile.phone);
   const hasLocation = profile.location && !isPlaceholder(profile.location);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -117,12 +121,12 @@ export function ContactSection({ profile }: { profile: ProfileDTO }) {
         <SectionHeader
           index="09"
           eyebrow="Get In Touch"
-          title="Let's Build Something Great Together."
-          description="Have a question, project idea, or opportunity to discuss? Send a message directly through the form below."
+          title="Let's Connect"
+          description="Have a question, project idea, or opportunity to discuss? Reach out directly via email, phone, social profiles, or the form below."
         />
 
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
-          {/* Info cards */}
+          {/* Contact info cards */}
           <motion.div
             initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -130,81 +134,111 @@ export function ContactSection({ profile }: { profile: ProfileDTO }) {
             transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-4 lg:col-span-5"
           >
-            <div className="card-premium rounded-3xl p-6">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/12 text-[#8B5CF6] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                    Professional Email
-                  </p>
-                  {hasEmail ? (
+            {hasEmail && (
+              <div className="card-premium rounded-3xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/12 text-[#8B5CF6] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                      Email
+                    </p>
                     <a
                       href={`mailto:${profile.email}`}
                       className="mt-1.5 block break-all text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[#8B5CF6]"
                     >
                       {profile.email}
                     </a>
-                  ) : (
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      [ADD YOUR PROFESSIONAL EMAIL]
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {telHref && profile.phone && (
+              <div className="card-premium rounded-3xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#3B82F6]/35 bg-[#3B82F6]/12 text-[#3B82F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                      Phone
                     </p>
-                  )}
+                    <a
+                      href={telHref}
+                      className="mt-1.5 block text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[#3B82F6]"
+                    >
+                      {profile.phone}
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            <div className="card-premium rounded-3xl p-6">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#3B82F6]/35 bg-[#3B82F6]/12 text-[#3B82F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                    Location
-                  </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
-                    {hasLocation ? profile.location : "[ADD YOUR CITY AND COUNTRY]"}
-                  </p>
+            {hasLocation && (
+              <div className="card-premium rounded-3xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-indigo-500/35 bg-indigo-500/12 text-indigo-400">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                      Location
+                    </p>
+                    <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                      {profile.location}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            <div className="card-premium grid grid-cols-2 gap-3 rounded-3xl p-4">
-              {github ? (
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ghost-outline-button flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-medium"
-                >
-                  <Github className="h-4 w-4 text-[#8B5CF6]" />
-                  GitHub
-                </a>
-              ) : (
-                <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--border-subtle)] px-4 py-3.5 text-xs text-[var(--text-secondary)]">
-                  <Github className="h-4 w-4 opacity-60" />
-                  GitHub Unset
-                </div>
-              )}
+            {/* Social Links Card */}
+            <div className="card-premium rounded-3xl p-5">
+              <p className="mb-3 px-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                Social Profiles
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                {github && (
+                  <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile Rahulcoder-881"
+                    className="ghost-outline-button flex items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-xs font-semibold"
+                  >
+                    <Github className="h-4 w-4 text-[#8B5CF6]" />
+                    GitHub
+                  </a>
+                )}
 
-              {linkedin ? (
-                <a
-                  href={linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ghost-outline-button flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-medium"
-                >
-                  <Linkedin className="h-4 w-4 text-[#3B82F6]" />
-                  LinkedIn
-                </a>
-              ) : (
-                <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--border-subtle)] px-4 py-3.5 text-xs text-[var(--text-secondary)]">
-                  <Linkedin className="h-4 w-4 opacity-60" />
-                  LinkedIn Unset
-                </div>
-              )}
+                {linkedin && (
+                  <a
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="ghost-outline-button flex items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-xs font-semibold"
+                  >
+                    <Linkedin className="h-4 w-4 text-[#3B82F6]" />
+                    LinkedIn
+                  </a>
+                )}
+
+                {instagram && (
+                  <a
+                    href={instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram profile kumarsr078"
+                    className="ghost-outline-button flex items-center justify-center gap-2 rounded-2xl px-3.5 py-3 text-xs font-semibold"
+                  >
+                    <Instagram className="h-4 w-4 text-[#A78BFA]" />
+                    Instagram
+                  </a>
+                )}
+              </div>
             </div>
           </motion.div>
 
@@ -218,7 +252,7 @@ export function ContactSection({ profile }: { profile: ProfileDTO }) {
             noValidate
             className="card-premium space-y-5 rounded-3xl p-6 sm:p-9 lg:col-span-7"
           >
-            {/* Honeypot (hidden from humans) */}
+            {/* Honeypot */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input

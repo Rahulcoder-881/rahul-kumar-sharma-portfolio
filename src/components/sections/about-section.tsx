@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { BookOpen, Lightbulb, MapPin, Rocket, Target, UserRound } from "lucide-react";
+import { BookOpen, Lightbulb, Mail, MapPin, Rocket, Target, UserRound } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getSafeHref, isPlaceholder } from "@/lib/utils";
 import type { ProfileDTO } from "@/types/portfolio";
@@ -37,6 +37,11 @@ const PILLARS = [
 export function AboutSection({ profile }: { profile: ProfileDTO }) {
   const profileImg = getSafeHref(profile.profileImageUrl);
   const showLocation = profile.location && !isPlaceholder(profile.location);
+  const hasRealEmail = profile.email && !isPlaceholder(profile.email);
+  const aboutParagraphs = profile.aboutDescription
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
   return (
     <section
@@ -53,7 +58,7 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
           index="01"
           eyebrow="About Me"
           title="About Me"
-          description="A concise look at my software development mindset, focus areas, and approach to building practical digital experiences."
+          description="My mindset, programming interests, development goals, and focus on continuous learning."
         />
 
         <div className="mt-16 grid items-start gap-8 lg:grid-cols-12">
@@ -94,10 +99,20 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
                     <p className="relative mt-1 font-mono text-xs uppercase tracking-[0.16em] text-[#8B5CF6] dark:text-[#A78BFA]">
                       {profile.professionalTitle}
                     </p>
-                    <span className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                      <MapPin className="h-3 w-3 text-[#3B82F6]" />
-                      {showLocation ? profile.location : "[ADD YOUR CITY AND COUNTRY]"}
-                    </span>
+                    {showLocation ? (
+                      <span className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                        <MapPin className="h-3 w-3 text-[#3B82F6]" />
+                        {profile.location}
+                      </span>
+                    ) : hasRealEmail ? (
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="relative mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                      >
+                        <Mail className="h-3 w-3 text-[#3B82F6]" />
+                        {profile.email}
+                      </a>
+                    ) : null}
                   </div>
                 )}
               </div>
@@ -110,7 +125,7 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                    Career Goals
+                    Development Goals
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {profile.goalsSummary}
@@ -128,18 +143,25 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-5 lg:col-span-7"
           >
-            <div className="card-premium space-y-5 rounded-3xl p-7 sm:p-9">
-              <p className="text-lg font-medium leading-relaxed tracking-[-0.01em] text-[var(--text-primary)] sm:text-[1.2rem]">
-                {profile.shortIntro}
-              </p>
-              <p className="text-[15px] leading-[1.72] text-[var(--text-secondary)]">
-                {profile.aboutDescription}
-              </p>
+            <div className="card-premium space-y-4 rounded-3xl p-7 sm:p-9">
+              {aboutParagraphs.map((para, i) => (
+                <p
+                  key={i}
+                  className={
+                    i === 0
+                      ? "text-lg font-medium leading-relaxed tracking-[-0.01em] text-[var(--text-primary)] sm:text-[1.15rem]"
+                      : "text-[15px] leading-[1.72] text-[var(--text-secondary)]"
+                  }
+                >
+                  {para}
+                </p>
+              ))}
+
               <div className="grid gap-6 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2">
                 <div>
                   <h3 className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B5CF6] dark:text-[#A78BFA]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
-                    Development Journey
+                    Learning Journey
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {profile.journeySummary}
@@ -148,7 +170,7 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
                 <div>
                   <h3 className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#3B82F6] dark:text-[#60A5FA]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
-                    Problem-Solving Approach
+                    Programming Interests
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {profile.approachSummary}

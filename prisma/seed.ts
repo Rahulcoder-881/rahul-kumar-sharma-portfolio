@@ -14,30 +14,36 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("Seeding Rahul Kumar Sharma portfolio database...");
 
+  const profileData = {
+    fullName: DEFAULT_PROFILE.fullName,
+    brandLogo: DEFAULT_PROFILE.brandLogo,
+    professionalTitle: DEFAULT_PROFILE.professionalTitle,
+    headline: DEFAULT_PROFILE.headline,
+    shortIntro: DEFAULT_PROFILE.shortIntro,
+    heroDescription: DEFAULT_PROFILE.heroDescription,
+    aboutDescription: DEFAULT_PROFILE.aboutDescription,
+    journeySummary: DEFAULT_PROFILE.journeySummary,
+    goalsSummary: DEFAULT_PROFILE.goalsSummary,
+    approachSummary: DEFAULT_PROFILE.approachSummary,
+    location: DEFAULT_PROFILE.location,
+    email: DEFAULT_PROFILE.email,
+    phone: DEFAULT_PROFILE.phone,
+    githubUrl: DEFAULT_PROFILE.githubUrl,
+    linkedinUrl: DEFAULT_PROFILE.linkedinUrl,
+    instagramUrl: DEFAULT_PROFILE.instagramUrl,
+    resumeUrl: DEFAULT_PROFILE.resumeUrl,
+    profileImageUrl: DEFAULT_PROFILE.profileImageUrl,
+    isAvailable: DEFAULT_PROFILE.isAvailable,
+    availabilityLabel: DEFAULT_PROFILE.availabilityLabel,
+    experienceMode: DEFAULT_PROFILE.experienceMode,
+  };
+
   await prisma.profile.upsert({
     where: { slug: "primary" },
-    update: {},
+    update: profileData,
     create: {
       slug: DEFAULT_PROFILE.slug,
-      fullName: DEFAULT_PROFILE.fullName,
-      brandLogo: DEFAULT_PROFILE.brandLogo,
-      professionalTitle: DEFAULT_PROFILE.professionalTitle,
-      headline: DEFAULT_PROFILE.headline,
-      shortIntro: DEFAULT_PROFILE.shortIntro,
-      heroDescription: DEFAULT_PROFILE.heroDescription,
-      aboutDescription: DEFAULT_PROFILE.aboutDescription,
-      journeySummary: DEFAULT_PROFILE.journeySummary,
-      goalsSummary: DEFAULT_PROFILE.goalsSummary,
-      approachSummary: DEFAULT_PROFILE.approachSummary,
-      location: DEFAULT_PROFILE.location,
-      email: DEFAULT_PROFILE.email,
-      githubUrl: DEFAULT_PROFILE.githubUrl,
-      linkedinUrl: DEFAULT_PROFILE.linkedinUrl,
-      resumeUrl: DEFAULT_PROFILE.resumeUrl,
-      profileImageUrl: DEFAULT_PROFILE.profileImageUrl,
-      isAvailable: DEFAULT_PROFILE.isAvailable,
-      availabilityLabel: DEFAULT_PROFILE.availabilityLabel,
-      experienceMode: DEFAULT_PROFILE.experienceMode,
+      ...profileData,
     },
   });
 

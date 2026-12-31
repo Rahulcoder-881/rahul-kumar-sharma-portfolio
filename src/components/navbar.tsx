@@ -112,6 +112,7 @@ export function Navbar({ brandLogo, resumeUrl }: NavbarProps) {
               <a
                 key={item.id}
                 href={`/#${item.id}`}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
                   "relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
@@ -160,6 +161,7 @@ export function Navbar({ brandLogo, resumeUrl }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
             className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[inset_0_1px_0_var(--specular-top)] transition hover:border-[var(--border-strong)] xl:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -170,6 +172,7 @@ export function Navbar({ brandLogo, resumeUrl }: NavbarProps) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -186,6 +189,7 @@ export function Navbar({ brandLogo, resumeUrl }: NavbarProps) {
                   <a
                     key={item.id}
                     href={`/#${item.id}`}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => {
                       setActiveId(item.id);
                       setMobileOpen(false);

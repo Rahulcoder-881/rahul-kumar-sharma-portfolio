@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { getContactRecipient, getContactSender, isResendConfigured } from "@/lib/env";
+import { logger } from "@/lib/logger";
 import { escapeHtml } from "@/lib/utils";
 
 interface SendContactEmailParams {
@@ -7,6 +8,7 @@ interface SendContactEmailParams {
   email: string;
   subject: string;
   message: string;
+  requestId?: string;
 }
 
 function stripHeaderBreaks(input: string): string {
@@ -51,7 +53,7 @@ export async function sendContactEmail(
   `;
 
   try {
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: getContactSender(),
       to: [recipient],
       replyTo: cleanEmail,
@@ -61,11 +63,24 @@ export async function sendContactEmail(
     });
 
     if (error) {
+      logger.warn("email", "Resend rejected contact notification", {
+        requestId: params.requestId,
+        errorName: error.name,
+        errorMessage: error.message,
+      });
       return { sent: false, reason: error.message };
     }
 
+    logger.info("email", "Contact notification delivered via Resend", {
+      requestId: params.requestId,
+      messageId: data?.id,
+    });
     return { sent: true };
   } catch (err) {
+    logger.error("email", "Unexpected error sending email notification", {
+      requestId: params.requestId,
+      error: err,
+    });
     return {
       sent: false,
       reason: err instanceof Error ? err.message : "Failed to send email notification.",

@@ -9,6 +9,7 @@ import {
   Code2,
   Download,
   Github,
+  Instagram,
   Linkedin,
   Mail,
   Sparkles,
@@ -30,6 +31,7 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
 
   const github = getSafeHref(profile.githubUrl);
   const linkedin = getSafeHref(profile.linkedinUrl);
+  const instagram = getSafeHref(profile.instagramUrl);
   const resumeHref = getSafeHref(profile.resumeUrl);
   const profileImg = getSafeHref(profile.profileImageUrl);
   const hasRealEmail = profile.email && !isPlaceholder(profile.email);
@@ -76,34 +78,35 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
               </div>
             )}
 
-            <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-secondary)] shadow-[inset_0_1px_0_var(--specular-top)]">
+            <p className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-1.5 font-mono text-[11px] uppercase leading-snug tracking-[0.14em] text-[var(--text-secondary)] shadow-[inset_0_1px_0_var(--specular-top)] sm:rounded-full sm:tracking-[0.16em]">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#8B5CF6]" />
-              <span className="truncate">{profile.headline}</span>
+              <span>{profile.headline}</span>
             </p>
           </div>
 
-          <h1 className="mt-7 text-balance text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-            Hi, I&apos;m{" "}
-            <span className="gradient-text block sm:inline">
-              {profile.fullName}.
-            </span>
+          <p className="mt-8 font-mono text-xs font-semibold uppercase tracking-[0.26em] text-[#8B5CF6] dark:text-[#A78BFA] sm:text-sm">
+            HELLO, I&apos;M
+          </p>
+
+          <h1 className="mt-2.5 text-balance text-4xl font-extrabold uppercase leading-[1.04] tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl md:text-6xl lg:text-[4rem]">
+            <span className="gradient-text">{profile.fullName}</span>
           </h1>
 
-          {/* Animated Role */}
-          <div className="mt-5 flex h-10 items-center gap-3.5 overflow-hidden text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
+          {/* Animated Developer Title */}
+          <div className="mt-4 flex h-10 items-center gap-3.5 overflow-hidden text-lg font-bold uppercase tracking-[0.12em] sm:text-xl">
             <span
               aria-hidden="true"
-              className="h-[1.5px] w-10 shrink-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]"
+              className="h-[2px] w-10 shrink-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]"
             />
             <div className="relative h-9 flex-1 overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ANIMATED_ROLES[roleIndex]}
-                  initial={{ opacity: 0, y: 22, filter: "blur(4px)" }}
+                  initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -22, filter: "blur(4px)" }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 flex items-center text-[#7C3AED] dark:text-[#C4B5FD]"
+                  exit={{ opacity: 0, y: -20, filter: "blur(4px)" }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 flex items-center text-[var(--text-primary)]"
                 >
                   {ANIMATED_ROLES[roleIndex]}
                 </motion.span>
@@ -111,7 +114,7 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
             </div>
           </div>
 
-          <p className="mt-6 max-w-xl text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[1.08rem]">
+          <p className="mt-6 max-w-xl text-base leading-[1.72] text-[var(--text-secondary)] sm:text-[1.08rem]">
             {profile.heroDescription}
           </p>
 
@@ -121,7 +124,7 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
               href="#projects"
               className="accent-button group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
             >
-              View My Work
+              View My Projects
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
 
@@ -145,46 +148,43 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
 
           {/* Social Links */}
           <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-6">
-            {github ? (
+            {github && (
               <a
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile"
+                aria-label="Rahul Kumar Sharma on GitHub"
                 className="ghost-outline-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <Github className="h-3.5 w-3.5 text-[#8B5CF6]" />
                 GitHub
               </a>
-            ) : (
-              <span
-                title="Add your GitHub URL in Admin > Profile"
-                className="inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)]/60 px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
-              >
-                <Github className="h-3.5 w-3.5 opacity-65" />
-                GitHub (Add URL)
-              </span>
             )}
 
-            {linkedin ? (
+            {linkedin && (
               <a
                 href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
+                aria-label="Rahul Kumar Sharma on LinkedIn"
                 className="ghost-outline-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <Linkedin className="h-3.5 w-3.5 text-[#3B82F6]" />
                 LinkedIn
               </a>
-            ) : (
-              <span
-                title="Add your LinkedIn URL in Admin > Profile"
-                className="inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)]/60 px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
+            )}
+
+            {instagram && (
+              <a
+                href={instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Rahul Kumar Sharma on Instagram"
+                className="ghost-outline-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
-                <Linkedin className="h-3.5 w-3.5 opacity-65" />
-                LinkedIn (Add URL)
-              </span>
+                <Instagram className="h-3.5 w-3.5 text-[#A78BFA]" />
+                Instagram
+              </a>
             )}
 
             {hasRealEmail && (
@@ -206,7 +206,6 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
           transition={{ duration: 0.78, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:ml-auto"
         >
-          {/* Outer subtle aura */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#8B5CF6]/20 via-transparent to-[#3B82F6]/20 blur-2xl"
@@ -248,11 +247,11 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
                     </span>
                   </motion.div>
 
-                  <p className="relative mt-7 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#8B5CF6] dark:text-[#A78BFA]">
+                  <p className="relative mt-7 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#8B5CF6] dark:text-[#A78BFA]">
                     {profile.professionalTitle}
                   </p>
                   <p className="relative mt-2.5 max-w-[250px] text-xs leading-relaxed text-[var(--text-secondary)]">
-                    Add your portrait via{" "}
+                    Portrait slot ready — upload your photo in{" "}
                     <span className="font-mono text-[var(--text-primary)]">
                       Admin → Profile
                     </span>{" "}
@@ -263,20 +262,20 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
                   </p>
                   <span className="relative mt-5 inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/85 px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
                     <UserRound className="h-3 w-3 text-[#8B5CF6]" />
-                    [ADD YOUR PROFESSIONAL PHOTO]
+                    Profile Photo Slot
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Floating minimal craft badge */}
+            {/* Floating craft badge */}
             <div className="glass-panel absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6] text-white shadow-[0_8px_20px_-6px_rgba(139,92,246,0.65)]">
                 <Code2 className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-semibold tracking-tight text-[var(--text-primary)]">
-                  Clean Architecture
+                  Clean Code &amp; Craft
                 </p>
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
                   Code · Learn · Build
@@ -291,7 +290,7 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
       <a
         href="#about"
         aria-label="Scroll to About Me section"
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] lg:flex"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] lg:flex"
       >
         <span>Scroll</span>
         <motion.span

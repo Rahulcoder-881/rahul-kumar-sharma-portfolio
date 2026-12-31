@@ -4,11 +4,13 @@ import {
   isDatabaseConfigured,
   isResendConfigured,
   isSessionSecretConfigured,
+  isUpstashConfigured,
 } from "@/lib/env";
 import { getPrisma } from "@/lib/prisma";
-import { withNoStore } from "@/lib/security";
+import { getRequestId, withNoStore } from "@/lib/security";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const requestId = getRequestId(request);
   const databaseConfigured = isDatabaseConfigured();
   let databaseConnected: boolean | null = null;
 
@@ -40,7 +42,11 @@ export async function GET() {
         emailConfigured: isResendConfigured(),
         emailRecipientConfigured: Boolean(getContactRecipient()),
         authConfigured: isSessionSecretConfigured(),
+        rateLimitBackend: isUpstashConfigured()
+          ? "upstash-redis"
+          : "memory-fallback",
       },
-    })
+    }),
+    requestId
   );
 }

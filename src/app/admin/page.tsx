@@ -12,7 +12,7 @@ import {
 import { AdminShell } from "@/components/admin/admin-shell";
 import { requireAdmin } from "@/lib/auth";
 import { getAdminStats } from "@/lib/data";
-import { isResendConfigured } from "@/lib/env";
+import { isResendConfigured, isUpstashConfigured } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +20,7 @@ export default async function AdminOverviewPage() {
   const session = await requireAdmin();
   const stats = await getAdminStats();
   const emailConfigured = isResendConfigured();
+  const upstashConfigured = isUpstashConfigured();
 
   const cards = [
     { label: "Projects", count: stats.projects, href: "/admin/projects", icon: FolderKanban },
@@ -46,7 +47,7 @@ export default async function AdminOverviewPage() {
         </p>
 
         {/* Service health status */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="card-premium flex items-center gap-3 rounded-2xl p-4">
             {stats.dbConfigured && !stats.dbError ? (
               <CheckCircle2 className="h-5 w-5 text-emerald-400" />
@@ -75,6 +76,22 @@ export default async function AdminOverviewPage() {
               <p className="text-sm font-semibold">Resend Email Delivery</p>
               <p className="text-xs text-[var(--text-secondary)]">
                 {emailConfigured ? "Configured for notifications" : "RESEND_API_KEY not configured"}
+              </p>
+            </div>
+          </div>
+
+          <div className="card-premium flex items-center gap-3 rounded-2xl p-4">
+            {upstashConfigured ? (
+              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+            ) : (
+              <AlertCircle className="h-5 w-5 text-amber-400" />
+            )}
+            <div>
+              <p className="text-sm font-semibold">Distributed Rate Limit</p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                {upstashConfigured
+                  ? "Upstash Redis active"
+                  : "Using in-memory fallback"}
               </p>
             </div>
           </div>

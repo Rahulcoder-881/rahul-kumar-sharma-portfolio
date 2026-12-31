@@ -18,6 +18,18 @@ export function isSessionSecretConfigured(): boolean {
   return Boolean(secret && secret.length >= 32 && !secret.includes("REPLACE_WITH"));
 }
 
+export function isUpstashConfigured(): boolean {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  return Boolean(
+    url &&
+      token &&
+      url.startsWith("https://") &&
+      !url.includes("YOUR_") &&
+      !token.includes("YOUR_")
+  );
+}
+
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (raw && (raw.startsWith("https://") || raw.startsWith("http://"))) {

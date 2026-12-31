@@ -23,21 +23,23 @@ export const DEFAULT_PROFILE: ProfileDTO = {
   professionalTitle: "Software Developer",
   headline: "Building Digital Experiences Through Code & Creativity.",
   shortIntro:
-    "Hello, I'm Rahul Kumar Sharma, a Software Developer passionate about programming, building modern applications, solving problems and exploring new technologies.",
+    "Hi, I'm Rahul Kumar Sharma, a Software Developer passionate about programming, technology and building innovative digital experiences.",
   heroDescription:
-    "Passionate about building innovative software solutions, writing clean code and transforming ideas into meaningful digital experiences.",
+    "Passionate about building modern applications, solving problems and transforming creative ideas into functional digital experiences.",
   aboutDescription:
-    "I enjoy transforming ideas into functional digital experiences using modern technologies. My focus is on writing clean code, learning continuously and developing practical software solutions.",
+    "I'm Rahul Kumar Sharma, a passionate Software Developer who enjoys exploring modern technologies, solving programming problems and developing practical software solutions.\n\nI believe in continuous learning, writing clean code and improving my development skills through real-world projects.\n\nMy goal is to grow as a software developer and build meaningful digital products that solve real problems.",
   journeySummary:
-    "My software development journey is centered on strengthening core programming fundamentals, practicing structured problem solving, and building practical applications that deepen my understanding of full-stack engineering.",
+    "My software development journey is centered on strengthening core programming fundamentals, practicing structured problem solving, and building practical real-world projects.",
   goalsSummary:
-    "My goal is to contribute to thoughtful software products, collaborate with strong engineering teams, and continuously evolve as a dependable developer who values clarity, performance, and maintainability.",
+    "My goal is to grow as a software developer and build meaningful digital products that solve real problems through clean, maintainable code.",
   approachSummary:
-    "I approach problems by breaking requirements into clear, manageable steps, writing readable and maintainable code, testing edge cases carefully, and iterating based on real feedback.",
-  location: "[ADD YOUR CITY AND COUNTRY]",
-  email: "[ADD YOUR PROFESSIONAL EMAIL]",
-  githubUrl: "[ADD YOUR GITHUB URL]",
-  linkedinUrl: "[ADD YOUR LINKEDIN URL]",
+    "I enjoy exploring modern technologies, breaking down programming problems into clear steps, writing clean code, and improving steadily through practical builds.",
+  location: null,
+  email: "kumarsharmarahul881@gmail.com",
+  phone: "+91 8864030114",
+  githubUrl: "https://github.com/Rahulcoder-881",
+  linkedinUrl: "https://www.linkedin.com/in/rahul-sharma-k252206/",
+  instagramUrl: "https://www.instagram.com/kumarsr078/",
   resumeUrl: "/resume/rahul-kumar-sharma-resume.pdf",
   profileImageUrl: null,
   isAvailable: false,

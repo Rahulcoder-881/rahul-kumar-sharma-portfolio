@@ -11,6 +11,7 @@ import {
   FolderKanban,
   GraduationCap,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Mail,
   UserCog,
@@ -44,12 +45,16 @@ export function AdminShell({
   async function handleLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as { message?: string } | null;
+        throw new Error(body?.message || "Failed to sign out.");
+      }
       toast.success("Signed out safely.");
       router.push("/admin/login");
       router.refresh();
-    } catch {
-      toast.error("Failed to sign out.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to sign out.");
       setLoggingOut(false);
     }
   }
@@ -75,6 +80,7 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                   active
@@ -107,7 +113,11 @@ export function AdminShell({
               onClick={handleLogout}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-400 transition hover:bg-rose-500/20 disabled:opacity-60"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              {loggingOut ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <LogOut className="h-3.5 w-3.5" />
+              )}
               Exit
             </button>
           </div>

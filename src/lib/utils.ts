@@ -33,6 +33,13 @@ export function getSafeHref(url: string | null | undefined): string | null {
   }
 }
 
+export function formatTelHref(phone: string | null | undefined): string | null {
+  if (!phone || isPlaceholder(phone)) return null;
+  const cleaned = phone.replace(/[^\d+]/g, "");
+  if (cleaned.length < 7) return null;
+  return `tel:${cleaned}`;
+}
+
 export function slugify(input: string): string {
   return input
     .toLowerCase()

@@ -88,6 +88,23 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Password is required.").max(200),
 });
 
+const optionalPhoneOrPlaceholderSchema = z
+  .string()
+  .trim()
+  .max(40)
+  .optional()
+  .nullable()
+  .transform((val) => (val && val.length > 0 ? val : null))
+  .refine(
+    (val) => {
+      if (!val) return true;
+      if (!noControlChars(val)) return false;
+      if (val.startsWith("[") && val.endsWith("]")) return true;
+      return /^[+\d\s\-()]{7,30}$/.test(val);
+    },
+    { message: "Enter a valid phone number." }
+  );
+
 export const profileSchema = z.object({
   fullName: z.string().trim().min(2).max(100).refine(noControlChars),
   brandLogo: z.string().trim().min(1).max(30).refine(noControlChars),
@@ -101,8 +118,10 @@ export const profileSchema = z.object({
   approachSummary: z.string().trim().min(10).max(2000),
   location: z.string().trim().max(160).optional().nullable(),
   email: optionalEmailOrPlaceholderSchema,
+  phone: optionalPhoneOrPlaceholderSchema,
   githubUrl: optionalUrlSchema,
   linkedinUrl: optionalUrlSchema,
+  instagramUrl: optionalUrlSchema,
   resumeUrl: optionalUrlSchema,
   profileImageUrl: optionalUrlSchema,
   isAvailable: z.boolean().default(false),

@@ -1,4 +1,13 @@
 import { createHash } from "crypto";
+import { isUpstashConfigured } from "@/lib/env";
+import { logger } from "@/lib/logger";
+
+export interface RateLimitResult {
+  allowed: boolean;
+  retryAfterSeconds: number;
+  remaining: number;
+  backend: "upstash-redis" | "memory-fallback";
+}
 
 interface RateBucket {
   timestamps: number[];
@@ -26,11 +35,15 @@ function cleanupExpired(now: number, force = false) {
   }
 }
 
+/**
+ * Synchronous in-memory sliding-window limiter.
+ * Used as a fallback when Upstash Redis is not configured, and for unit tests.
+ */
 export function checkRateLimit(
   key: string,
   maxRequests: number,
   windowMs: number
-): { allowed: boolean; retryAfterSeconds: number; remaining: number } {
+): RateLimitResult {
   const now = Date.now();
   cleanupExpired(now);
 
@@ -43,10 +56,14 @@ export function checkRateLimit(
     const oldest = bucket.timestamps[0];
     const retryAfterSeconds = Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
     buckets.set(safeKey, bucket);
-    return { allowed: false, retryAfterSeconds, remaining: 0 };
+    return {
+      allowed: false,
+      retryAfterSeconds,
+      remaining: 0,
+      backend: "memory-fallback",
+    };
   }
 
-  // Guard against unbounded map growth under distributed spray attacks
   if (!buckets.has(safeKey) && buckets.size >= MAX_BUCKETS) {
     cleanupExpired(now, true);
     if (buckets.size >= MAX_BUCKETS) {
@@ -62,7 +79,90 @@ export function checkRateLimit(
     allowed: true,
     retryAfterSeconds: 0,
     remaining: Math.max(0, maxRequests - bucket.timestamps.length),
+    backend: "memory-fallback",
   };
+}
+
+/**
+ * Distributed persistent rate limiter backed by Upstash Redis REST pipeline.
+ * Falls back safely to the bounded in-memory sliding-window limiter if Upstash
+ * environment variables are not configured or temporarily unreachable.
+ */
+export async function checkDistributedRateLimit(
+  key: string,
+  maxRequests: number,
+  windowMs: number
+): Promise<RateLimitResult> {
+  if (!isUpstashConfigured()) {
+    return checkRateLimit(key, maxRequests, windowMs);
+  }
+
+  const baseUrl = process.env.UPSTASH_REDIS_REST_URL!.trim().replace(/\/+$/, "");
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN!.trim();
+  const safeKey = `rl:${key.slice(0, 128)}`;
+  const windowSeconds = Math.max(1, Math.ceil(windowMs / 1000));
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+
+    try {
+      // Atomic fixed-window counter with NX expiry fallback via Upstash REST pipeline
+      const response = await fetch(`${baseUrl}/pipeline`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([
+          ["INCR", safeKey],
+          ["EXPIRE", safeKey, String(windowSeconds), "NX"],
+          ["TTL", safeKey],
+        ]),
+        signal: controller.signal,
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error(`Upstash responded with HTTP ${response.status}`);
+      }
+
+      const results = (await response.json()) as Array<{
+        result?: number;
+        error?: string;
+      }>;
+
+      const count = Number(results?.[0]?.result ?? 0);
+      const ttl = Number(results?.[2]?.result ?? windowSeconds);
+
+      if (!Number.isFinite(count) || count <= 0) {
+        throw new Error("Unexpected Upstash counter response");
+      }
+
+      if (count > maxRequests) {
+        return {
+          allowed: false,
+          retryAfterSeconds: Math.max(1, ttl > 0 ? ttl : windowSeconds),
+          remaining: 0,
+          backend: "upstash-redis",
+        };
+      }
+
+      return {
+        allowed: true,
+        retryAfterSeconds: 0,
+        remaining: Math.max(0, maxRequests - count),
+        backend: "upstash-redis",
+      };
+    } finally {
+      clearTimeout(timeout);
+    }
+  } catch (error) {
+    logger.warn("rate-limit", "Upstash unavailable; falling back to local memory", {
+      error,
+    });
+    return checkRateLimit(key, maxRequests, windowMs);
+  }
 }
 
 export function resetRateLimitBuckets(): void {

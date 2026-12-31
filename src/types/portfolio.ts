@@ -36,8 +36,10 @@ export interface ProfileDTO {
   approachSummary: string;
   location: string | null;
   email: string | null;
+  phone: string | null;
   githubUrl: string | null;
   linkedinUrl: string | null;
+  instagramUrl: string | null;
   resumeUrl: string | null;
   profileImageUrl: string | null;
   isAvailable: boolean;

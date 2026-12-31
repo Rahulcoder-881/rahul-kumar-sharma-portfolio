@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import type { NextResponse } from "next/server";
 
 export function isSameOrigin(request: Request): boolean {
@@ -35,9 +36,26 @@ export function isSecureRequest(request?: Request): boolean {
   );
 }
 
-export function withNoStore<T extends NextResponse>(response: T): T {
-  response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+export function getRequestId(request: Request): string {
+  const existing = request.headers.get("x-request-id")?.trim();
+  if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) {
+    return existing;
+  }
+  return randomUUID().slice(0, 16);
+}
+
+export function withNoStore<T extends NextResponse>(
+  response: T,
+  requestId?: string
+): T {
+  response.headers.set(
+    "Cache-Control",
+    "no-store, no-cache, must-revalidate, proxy-revalidate"
+  );
   response.headers.set("Pragma", "no-cache");
+  if (requestId) {
+    response.headers.set("X-Request-Id", requestId);
+  }
   return response;
 }
 
