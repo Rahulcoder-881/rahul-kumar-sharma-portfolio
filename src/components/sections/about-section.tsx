@@ -79,7 +79,7 @@ export function AboutSection({ profile }: { profile: ProfileDTO }) {
                       alt={`${profile.fullName} — About`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 460px"
-                      className="object-cover object-[50%_14%]"
+                      className="object-cover object-[50%_20%]"
                     />
                     <div
                       aria-hidden="true"

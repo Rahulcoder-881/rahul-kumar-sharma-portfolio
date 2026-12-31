@@ -221,7 +221,7 @@ export function HeroSection({ profile }: { profile: ProfileDTO }) {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover object-[50%_15%]"
+                    className="object-cover object-top"
                   />
                   <div
                     aria-hidden="true"

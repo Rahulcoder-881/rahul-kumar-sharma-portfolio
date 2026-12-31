@@ -192,7 +192,7 @@ prisma/
 public/
   images/
     badges/               # 9 locally hosted Google Cloud / Google Skills badge PNGs
-    profile.jpg           # Portrait photo
+    profile-rahul.jpg     # Professional headshot portrait
     slc-logo.svg          # Official Shyam Lal College logo
     slc-campus.webp       # Official Shyam Lal College campus photo
     project-*.jpg/png     # Real project screenshots & artwork

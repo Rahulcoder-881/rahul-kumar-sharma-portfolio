@@ -43,7 +43,7 @@ export const DEFAULT_PROFILE: ProfileDTO = {
   googleSkillsUrl:
     "https://www.skills.google/public_profiles/2faa67b6-10c9-4d49-93cb-4b8d7cebcb93",
   resumeUrl: "/resume/rahul-kumar-sharma-resume.pdf",
-  profileImageUrl: "/images/profile.jpg",
+  profileImageUrl: "/images/profile-rahul.jpg",
   isAvailable: false,
   availabilityLabel: "Available for Opportunities",
   experienceMode: "journey",
