@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2851 >>
+stream
+0.031 0.035 0.059 rg
+0 700 612 92 re f
+0.545 0.361 0.965 rg
+0 696 612 4 re f
+BT /F2 24 Tf 0.973 0.980 0.988 rg 50 746 Td (RAHUL KUMAR SHARMA) Tj ET
+BT /F1 12 Tf 0.545 0.361 0.965 rg 50 724 Td (Software Developer) Tj ET
+BT /F1 8.5 Tf 0.631 0.631 0.667 rg 50 709 Td (Editable Resume Template - Replace with your final PDF at public/resume/rahul-kumar-sharma-resume.pdf) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 658 Td (PROFILE) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 652 m 562 652 l S
+BT /F1 10 Tf 0.12 0.14 0.20 rg 50 634 Td (Building Digital Experiences Through Code & Creativity.) Tj ET
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 618 Td (Software Developer passionate about programming, building modern applications, solving problems and) Tj ET
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 604 Td (exploring new technologies. Focus on clean code, continuous learning and practical software solutions.) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 568 Td (CONTACT DETAILS \(EDITABLE PLACEHOLDERS\)) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 562 m 562 562 l S
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 544 Td (Email:    [ADD YOUR PROFESSIONAL EMAIL]) Tj ET
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 528 Td (Location: [ADD YOUR CITY AND COUNTRY]) Tj ET
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 512 Td (GitHub:   [ADD YOUR GITHUB URL]) Tj ET
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 496 Td (LinkedIn: [ADD YOUR LINKEDIN URL]) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 460 Td (EDUCATION) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 454 m 562 454 l S
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 436 Td ([ADD YOUR DEGREE]  |  [ADD YOUR INSTITUTION NAME]  |  [ADD ACADEMIC YEARS]) Tj ET
+BT /F1 9.5 Tf 0.35 0.37 0.44 rg 50 420 Td (Relevant Coursework: [ADD YOUR RELEVANT COURSEWORK]) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 384 Td (TECHNICAL SKILLS) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 378 m 562 378 l S
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 360 Td ([LIST ONLY THE TECHNOLOGIES AND TOOLS YOU ACTUALLY KNOW]) Tj ET
+BT /F1 9.5 Tf 0.35 0.37 0.44 rg 50 344 Td (Programming Languages / Frontend / Backend / Databases / Developer Tools) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 308 Td (PROJECTS & LEARNING JOURNEY) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 302 m 562 302 l S
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 284 Td ([ADD YOUR GENUINE PROJECTS, DESCRIPTIONS, TECH STACK, AND VERIFIED LINKS]) Tj ET
+BT /F2 11 Tf 0.231 0.510 0.965 rg 50 248 Td (CERTIFICATIONS & ACHIEVEMENTS) Tj ET
+0.85 0.87 0.92 RG 0.7 w 50 242 m 562 242 l S
+BT /F1 9.5 Tf 0.25 0.27 0.34 rg 50 224 Td ([ADD GENUINE CERTIFICATES, ISSUING ORGANIZATIONS, AND DATES]) Tj ET
+0.95 0.95 0.98 rg 50 74 512 46 re f
+0.545 0.361 0.965 RG 0.8 w 50 74 512 46 re S
+BT /F2 9 Tf 0.35 0.20 0.70 rg 64 102 Td (HOW TO UPDATE THIS RESUME) Tj ET
+BT /F1 8.5 Tf 0.25 0.27 0.34 rg 64 88 Td (Replace public/resume/rahul-kumar-sharma-resume.pdf with your final PDF, or update resumeUrl in Admin > Profile.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003154 00000 n 
+0000003224 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3299
+%%EOF
