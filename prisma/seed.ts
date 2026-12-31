@@ -48,23 +48,26 @@ async function main() {
   });
 
   for (const project of DEFAULT_PROJECTS) {
+    const projectData = {
+      title: project.title,
+      shortDescription: project.shortDescription,
+      fullDescription: project.fullDescription,
+      category: project.category,
+      techStack: project.techStack,
+      features: project.features,
+      thumbnailUrl: project.thumbnailUrl,
+      githubUrl: project.githubUrl,
+      liveUrl: project.liveUrl,
+      isFeatured: project.isFeatured,
+      isTemplate: project.isTemplate,
+      sortOrder: project.sortOrder,
+    };
     await prisma.project.upsert({
       where: { slug: project.slug },
-      update: {},
+      update: projectData,
       create: {
         slug: project.slug,
-        title: project.title,
-        shortDescription: project.shortDescription,
-        fullDescription: project.fullDescription,
-        category: project.category,
-        techStack: project.techStack,
-        features: project.features,
-        thumbnailUrl: project.thumbnailUrl,
-        githubUrl: project.githubUrl,
-        liveUrl: project.liveUrl,
-        isFeatured: project.isFeatured,
-        isTemplate: project.isTemplate,
-        sortOrder: project.sortOrder,
+        ...projectData,
       },
     });
   }

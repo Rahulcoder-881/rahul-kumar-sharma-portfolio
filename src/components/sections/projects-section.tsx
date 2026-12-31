@@ -47,7 +47,7 @@ export function ProjectsSection({ projects }: { projects: ProjectDTO[] }) {
           index="03"
           eyebrow="Selected Work"
           title="Featured Projects"
-          description="Explore selected software builds and editable sample entries. Replace sample URLs and details with your real projects via the Admin Dashboard."
+          description="Real software builds and deployed applications from GitHub and Vercel. Click any project card to explore its architecture, stack, and live links."
         />
 
         {/* Glass Category Filter Dock */}
@@ -107,12 +107,18 @@ export function ProjectsSection({ projects }: { projects: ProjectDTO[] }) {
                     delay: Math.min(idx * 0.05, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="card-premium group flex flex-col overflow-hidden rounded-3xl p-2"
+                  className={cn(
+                    "card-premium group flex flex-col overflow-hidden rounded-3xl p-2",
+                    activeFilter === "ALL" && idx === 0 && "md:col-span-2 lg:grid lg:grid-cols-12 lg:items-stretch"
+                  )}
                 >
                   {/* Device-style Beveled Preview Frame */}
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="relative overflow-hidden rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+                    className={cn(
+                      "relative overflow-hidden rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]",
+                      activeFilter === "ALL" && idx === 0 && "lg:col-span-7"
+                    )}
                   >
                     {/* Subtle window bar */}
                     <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/90 px-3.5 py-2">
@@ -182,7 +188,12 @@ export function ProjectsSection({ projects }: { projects: ProjectDTO[] }) {
                   </Link>
 
                   {/* Card Body */}
-                  <div className="flex flex-1 flex-col p-5 pt-6 sm:p-6">
+                  <div
+                    className={cn(
+                      "flex flex-1 flex-col p-5 pt-6 sm:p-6",
+                      activeFilter === "ALL" && idx === 0 && "lg:col-span-5 lg:justify-between lg:p-7"
+                    )}
+                  >
                     <div className="flex items-center justify-between gap-2">
                       <Badge variant="blue">
                         {PROJECT_CATEGORY_LABELS[project.category]}
